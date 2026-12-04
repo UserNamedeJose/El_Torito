@@ -5,6 +5,9 @@
     <title>Menú | El Torito Restaurante</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/script.js" defer></script>
 </head>
@@ -26,7 +29,7 @@
         <nav class="hidden">
             <ul>
                 <li><a href="index.html">Inicio</a></li>
-                <li><a href="menu.html">Menú</a></li>
+                <li><a href="menu.html" class="active">Menú</a></li>
                 <li><a href="promociones.html">Promociones</a></li>
                 <li><a href="nosotros.html">Nosotros</a></li>
                 <li><a href="galeria.html">Galería</a></li>
@@ -36,8 +39,294 @@
         </nav>
     </header>
 
-    <main>
+    <main class="menu-page">
+        <section class="menu-hero">
+            <div class="hero-ornament">✦ PARRILLADA Y RESTAURANT ✦</div>
+            <h2>Carta Gastronómica</h2>
+            <p class="hero-tagline">Las mejores carnes de Honduras</p>
+            <div class="hero-divider"><span>❖</span></div>
+            <p class="hero-note">Precios expresados en Lempiras • Impuesto no incluido</p>
+        </section>
 
+        <div class="menu-nav-categories">
+            <a href="#entradas">Entradas y Sopas</a>
+            <a href="#parrilla">De la Parrilla</a>
+            <a href="#terminos">Términos de Carne</a>
+            <a href="#internacionales">Platos Internacionales</a>
+            <a href="#mar-tierra">Mar y Tierra</a>
+            <a href="#bebidas">Bebidas y Licores</a>
+        </div>
+
+        <div class="menu-container">
+
+            <!-- 1. ENTRADAS Y SOPAS (Texto izquierda | Foto derecha) -->
+            <section id="entradas" class="menu-section">
+                <div class="section-heading">
+                    <span class="section-sub">Para abrir el apetito</span>
+                    <h3 class="category-title">Entradas y Sopas</h3>
+                </div>
+
+                <div class="intercalado-row">
+                    <div class="intercalado-texto">
+                        <div class="entradas-cols">
+                            <div class="menu-paper-box">
+                                <h4>Entradas</h4>
+                                <div class="classic-list">
+                                    <div class="classic-row"><span class="classic-name">1. Anafre</span><span class="classic-dots"></span><span class="classic-price">L. 250.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">2. Ceviche de filete de pescado</span><span class="classic-dots"></span><span class="classic-price">L. 380.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">3. Coctel de camarones</span><span class="classic-dots"></span><span class="classic-price">L. 420.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">4. Orden de chorizo a la parrilla</span><span class="classic-dots"></span><span class="classic-price">L. 460.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">5. Orden de criadillas a la parrilla</span><span class="classic-dots"></span><span class="classic-price">L. 450.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">6. Orden de higado a la parrilla</span><span class="classic-dots"></span><span class="classic-price">L. 320.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">7. Orden de riñones a la parrilla</span><span class="classic-dots"></span><span class="classic-price">L. 380.00</span></div>
+                                </div>
+                            </div>
+
+                            <div class="menu-paper-box">
+                                <h4>Sopas y Cremas</h4>
+                                <div class="classic-list">
+                                    <div class="classic-row"><span class="classic-name">1. Cremas de Esparragos</span><span class="classic-dots"></span><span class="classic-price">L. 160.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">2. Cremas de Hongos</span><span class="classic-dots"></span><span class="classic-price">L. 160.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">3. Crema de Cebolla</span><span class="classic-dots"></span><span class="classic-price">L. 160.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">4. Sopa de Camaron</span><span class="classic-dots"></span><span class="classic-price">L. 500.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">5. Sopa de Cebolla</span><span class="classic-dots"></span><span class="classic-price">L. 160.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">6. Sopa Marinera</span><span class="classic-dots"></span><span class="classic-price">L. 500.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="intercalado-foto">
+                        <img src="img/anafre.jpg" alt="Anafre tradicional de El Torito" onerror="this.parentElement.style.display='none'">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. DE LA PARRILLA -->
+            <section id="parrilla" class="menu-section">
+                <div class="section-heading">
+                    <span class="section-sub">Cortes seleccionados al carbón</span>
+                    <h3 class="category-title">De la Parrilla</h3>
+                </div>
+
+                <!-- Fila 1: Foto izquierda | Cortes principales derecha -->
+                <div class="intercalado-row invertida">
+                    <div class="intercalado-foto">
+                        <img src="img/trozo-gigante.jpg" alt="6. Trozo Gigante" onerror="this.parentElement.style.display='none'">
+                    </div>
+
+                    <div class="intercalado-texto">
+                        <div class="menu-paper-box">
+                            <h4>Cortes Estrellas</h4>
+                            <div class="classic-list">
+                                <div class="classic-row"><span class="classic-name">1. Churrasco El Torito (16onz corte delgado)</span><span class="classic-dots"></span><span class="classic-price">L. 780.00</span></div>
+                                <div class="classic-row"><span class="classic-name">2. Abierto Mariposa (10onz corte delgado)</span><span class="classic-dots"></span><span class="classic-price">L. 620.00</span></div>
+                                <div class="classic-row"><span class="classic-name">3. Filete De 8 onzas (corte delgado)</span><span class="classic-dots"></span><span class="classic-price">L. 570.00</span></div>
+                                <div class="classic-row"><span class="classic-name">4. Entrecot</span><span class="classic-dots"></span><span class="classic-price">L. 890.00</span></div>
+                                <div class="classic-row"><span class="classic-name">5. Lomito En Trozo (12onz corte grueso)</span><span class="classic-dots"></span><span class="classic-price">L. 780.00</span></div>
+                                <div class="classic-row"><span class="classic-name">6. Trozo Gigante (16onz corte grueso)</span><span class="classic-dots"></span><span class="classic-price">L. 890.00</span></div>
+                                <div class="classic-row"><span class="classic-name">7. Asado El Torito (14 a 16 onz de costilla)</span><span class="classic-dots"></span><span class="classic-price">L. 680.00</span></div>
+                                <div class="classic-row"><span class="classic-name">8. Churrasco Argentino</span><span class="classic-dots"></span><span class="classic-price">L. 480.00</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fila 2: Especialidades izquierda | Foto derecha -->
+                <div class="intercalado-row mt-1">
+                    <div class="intercalado-texto">
+                        <div class="menu-paper-box">
+                            <h4>Especialidades y Parrilladas</h4>
+                            <div class="classic-list">
+                                <div class="classic-row"><span class="classic-name">9. Churrasquito Con Chorizo (6onz + chorizo)</span><span class="classic-dots"></span><span class="classic-price">L. 600.00</span></div>
+                                <div class="classic-row"><span class="classic-name">10. Chuleta de Cerdo a la Parrilla</span><span class="classic-dots"></span><span class="classic-price">L. 400.00</span></div>
+                                <div class="classic-row"><span class="classic-name">12. Brocheta Torito (res, chorizo y vegetales)</span><span class="classic-dots"></span><span class="classic-price">L. 650.00</span></div>
+                                <div class="classic-row"><span class="classic-name">13. Costilla de Cerdo Barbacoa</span><span class="classic-dots"></span><span class="classic-price">L. 490.00</span></div>
+                                <div class="classic-row"><span class="classic-name">14. Parrillada Personal (res, pollo, chuleta y camarones)</span><span class="classic-dots"></span><span class="classic-price">L. 850.00</span></div>
+                                <div class="classic-row"><span class="classic-name">15. Parrillada Especial (res, pollo, chuleta, chorizo y camarones)</span><span class="classic-dots"></span><span class="classic-price">L. 2,450.00</span></div>
+                                <div class="classic-row"><span class="classic-name">16. Parrillada Torito (res, higado, riñones, criadilla y chorizo)</span><span class="classic-dots"></span><span class="classic-price">L. 1,950.00</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="intercalado-foto">
+                        <img src="img/churrasco-torito.jpg" alt="Churrasco Torito a la parrilla" onerror="this.parentElement.style.display='none'">
+                    </div>
+                </div>
+            </section>
+
+            <!-- GUÍA DE TÉRMINOS DE COCCIÓN -->
+            <section id="terminos" class="doneness-guide">
+                <div class="doneness-header">
+                    <span>EL PUNTO EXACTO</span>
+                    <h3>Guía de Términos de la Carne</h3>
+                </div>
+                <div class="doneness-grid">
+                    <div class="doneness-item">
+                        <div class="steak-meter blue"></div>
+                        <h4>Blue o Azul</h4>
+                        <p>Sellada por fuera y cruda por dentro. Es suave y blanda.</p>
+                    </div>
+                    <div class="doneness-item">
+                        <div class="steak-meter rare"></div>
+                        <h4>Rojo Inglés</h4>
+                        <p>Sellada por fuera y cruda por dentro, ligeramente más cocida que el Blue.</p>
+                    </div>
+                    <div class="doneness-item">
+                        <div class="steak-meter medium"></div>
+                        <h4>Término Medio</h4>
+                        <p>La carne no pierde jugo ni suavidad. Rosa por fuera y roja por dentro.</p>
+                    </div>
+                    <div class="doneness-item">
+                        <div class="steak-meter med-well"></div>
+                        <h4>Tres Cuartos</h4>
+                        <p>Comienza a perder jugosidad. El centro se ve café claro y las orillas cocidas.</p>
+                    </div>
+                    <div class="doneness-item">
+                        <div class="steak-meter well"></div>
+                        <h4>Bien Cocido</h4>
+                        <p>Pierde hasta 70% de jugosidad y queda un poco seca. Interior café y grisáceo.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. PLATOS INTERNACIONALES Y POLLOS (Todo el menú a la izquierda | Foto grande a la derecha) -->
+            <section id="internacionales" class="menu-section">
+                <div class="section-heading">
+                    <span class="section-sub">Recetas tradicionales y salsas de la casa</span>
+                    <h3 class="category-title">Platos Internacionales y Pollos</h3>
+                </div>
+
+                <div class="intercalado-row">
+                    <div class="intercalado-texto">
+                        <div class="menu-paper-box">
+                            <h4>Filetes y Especialidades</h4>
+                            <div class="classic-list">
+                                <div class="classic-row"><span class="classic-name">1. Filete Encebollado (6onz res con sofrito de cebolla)</span><span class="classic-dots"></span><span class="classic-price">L. 530.00</span></div>
+                                <div class="classic-row"><span class="classic-name">2. Filete Entomatado (6onz res en salsa de tomates)</span><span class="classic-dots"></span><span class="classic-price">L. 530.00</span></div>
+                                <div class="classic-row"><span class="classic-name">3. Filete Jalapeño (6onz res en cremosa salsa jalapeña)</span><span class="classic-dots"></span><span class="classic-price">L. 550.00</span></div>
+                                <div class="classic-row"><span class="classic-name">4. Filete Migñon (8onz res con bacón y salsa de hongos)</span><span class="classic-dots"></span><span class="classic-price">L. 650.00</span></div>
+                                <div class="classic-row"><span class="classic-name">5. Filete Torito (6onz res con cebolla y chile dulce sofrito)</span><span class="classic-dots"></span><span class="classic-price">L. 530.00</span></div>
+                                <div class="classic-row"><span class="classic-name">6. Milanesa a Caballo (8onz empanizada con dos huevos fritos)</span><span class="classic-dots"></span><span class="classic-price">L. 580.00</span></div>
+                                <div class="classic-row"><span class="classic-name">7. Milanesa Napolitana (8onz con queso, jamón y napolitana)</span><span class="classic-dots"></span><span class="classic-price">L. 650.00</span></div>
+                                <div class="classic-row"><span class="classic-name">8. Plato Tipico (5onz res, frijolitos, arroz, plátano, queso y mantequilla)</span><span class="classic-dots"></span><span class="classic-price">L. 395.00</span></div>
+                            </div>
+                        </div>
+
+                        <div class="menu-paper-box mt-1">
+                            <h4>Pollos</h4>
+                            <div class="classic-list">
+                                <div class="classic-row"><span class="classic-name">1. Ensalada de pollo</span><span class="classic-dots"></span><span class="classic-price">L. 380.00</span></div>
+                                <div class="classic-row"><span class="classic-name">2. Filete de pollo a la parrilla</span><span class="classic-dots"></span><span class="classic-price">L. 450.00</span></div>
+                                <div class="classic-row"><span class="classic-name">3. Pollo a la parrilla</span><span class="classic-dots"></span><span class="classic-price">L. 400.00</span></div>
+                                <div class="classic-row"><span class="classic-name">4. Pollo al vino</span><span class="classic-dots"></span><span class="classic-price">L. 395.00</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="intercalado-foto foto-grande">
+                        <img src="img/asado-torito.jpg" alt="Asado de la casa El Torito" onerror="this.parentElement.style.display='none'">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. MAR Y TIERRA (Foto centrada izquierda | Texto derecha) -->
+            <section id="mar-tierra" class="menu-section">
+                <div class="section-heading">
+                    <span class="section-sub">Lo mejor de la parrilla y el océano</span>
+                    <h3 class="category-title">Mar y Tierra</h3>
+                </div>
+
+                <div class="intercalado-row invertida">
+                    <div class="intercalado-foto foto-grande">
+                        <img src="img/asado-personal.jpeg" alt="Combinación de carnes y camarones a la parrilla" onerror="this.parentElement.style.display='none'">
+                    </div>
+
+                    <div class="intercalado-texto">
+                        <div class="menu-paper-box">
+                            <h4>Especialidades Mar y Tierra</h4>
+                            <div class="classic-list">
+                                <div class="classic-row"><span class="classic-name">1. Brocheta Mixta (res, camarones y vegetales)</span><span class="classic-dots"></span><span class="classic-price">L. 680.00</span></div>
+                                <div class="classic-row"><span class="classic-name">2. Combinado Torito (pescado al ajillo, camarones y filete Migñon)</span><span class="classic-dots"></span><span class="classic-price">L. 700.00</span></div>
+                                <div class="classic-row"><span class="classic-name">3. Torito Especial ★ (6onz filete de res y camarones a la parrilla)</span><span class="classic-dots"></span><span class="classic-price">L. 630.00</span></div>
+                                <div class="classic-row"><span class="classic-name">4. Trozo Caprichoso (6onz res, camarones en jalapeña y papas)</span><span class="classic-dots"></span><span class="classic-price">L. 650.00</span></div>
+                            </div>
+                        </div>
+
+                        <div class="entradas-cols mt-1">
+                            <div class="menu-paper-box">
+                                <h4>Camarones</h4>
+                                <div class="classic-list">
+                                    <div class="classic-row"><span class="classic-name">A la parrilla</span><span class="classic-dots"></span><span class="classic-price">L. 500.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">Al ajillo</span><span class="classic-dots"></span><span class="classic-price">L. 550.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">Empanizados</span><span class="classic-dots"></span><span class="classic-price">L. 550.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">Jalapeños</span><span class="classic-dots"></span><span class="classic-price">L. 550.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">Mantequilla</span><span class="classic-dots"></span><span class="classic-price">L. 550.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">Brocheta de camarones</span><span class="classic-dots"></span><span class="classic-price">L. 550.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">Ensalada de camarones</span><span class="classic-dots"></span><span class="classic-price">L. 500.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">Camarones Jumbo</span><span class="classic-dots"></span><span class="classic-price">L. 750.00</span></div>
+                                </div>
+                            </div>
+
+                            <div class="menu-paper-box">
+                                <h4>Pescados</h4>
+                                <div class="classic-list">
+                                    <div class="classic-row"><span class="classic-name">A la parrilla</span><span class="classic-dots"></span><span class="classic-price">L. 460.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">Al ajillo</span><span class="classic-dots"></span><span class="classic-price">L. 460.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">Empanizados</span><span class="classic-dots"></span><span class="classic-price">L. 460.00</span></div>
+                                    <div class="classic-row"><span class="classic-name">Dietético</span><span class="classic-dots"></span><span class="classic-price">L. 460.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. BEBIDAS, COCTELES Y LICORES -->
+            <section id="bebidas" class="menu-section">
+                <div class="section-heading">
+                    <span class="section-sub">Para brindar y acompañar</span>
+                    <h3 class="category-title">Bebidas, Cocteles y Licores</h3>
+                </div>
+
+                <div class="drinks-grid">
+                    <div class="drink-box">
+                        <h4>Refrescos y Naturales</h4>
+                        <p>Coca Cola, Coca Cola Light, Coca Cola Zero, Sprite, Ginger Ale, Banana, Uva, Fanta, Fresca, Soda Simple, Limonada Natural de la temporada, Té Frío, Té Caliente y Café.</p>
+                    </div>
+
+                    <div class="drink-box">
+                        <h4>Cervezas y Vinos</h4>
+                        <p><strong>Cervezas:</strong> Barena, Salva Vida, Imperial, Michelob Ultra, Corona, Miller Lite, Miller Draft, Coors.</p>
+                        <p class="mt-05"><strong>Vinos:</strong> Chilenos, Argentinos y Españoles.</p>
+                    </div>
+
+                    <div class="drink-box">
+                        <h4>Cocteles</h4>
+                        <p>Piña Colada, Martini Dry, Margarita, Daiquiri, Sangría, Tom Collins, Coctel Torito, Gin Tonic, Bloody Mary, Vodka Tonic.</p>
+                    </div>
+
+                    <div class="drink-box">
+                        <h4>Whisky y Ron</h4>
+                        <p><strong>Whisky:</strong> Cinta Negra, Chivas, Old Parr, Buchanan.</p>
+                        <p class="mt-05"><strong>Ron:</strong> Zacapa, Flor de Caña (7 años y 4 años), Bacardi Blanco, Bacardi Oro, Bacardi Limón, Bacardi Coco.</p>
+                    </div>
+
+                    <div class="drink-box">
+                        <h4>Tequila, Vodka y Gin</h4>
+                        <p><strong>Tequila:</strong> Cuervo, Patrón, 1800 Cristalino, 1800 Reposado, Don Julio, Jagermeister.</p>
+                        <p class="mt-05"><strong>Vodka:</strong> Grey Goose, Stolichnaya, Absolut, Sky.</p>
+                        <p class="mt-05"><strong>Gin:</strong> Bombay, Tanqueray, Puerto de Indía.</p>
+                    </div>
+
+                    <div class="drink-box">
+                        <h4>Cremas y Licores</h4>
+                        <p>Amaretto, Campari, Sambuca, Baileys, Contreau, Menta, Kahlua, Triple Seco, Frangelico, Grand Manier.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
     </main>
 
     <footer>
