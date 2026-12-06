@@ -219,9 +219,7 @@ footer p {
     }
 }
 
-/* =========================================
-   INTEGRACIÓN DEL MENÚ INTERCALADO (EL TORITO)
-========================================= */
+/* INTEGRACIÓN DEL MENÚ INTERCALADO (EL TORITO) */
 
 html {
     scroll-behavior: smooth;
@@ -316,7 +314,7 @@ main {
     color: #fde68a;
 }
 
-/* Barra de categorías */
+/* Barra de categorias */
 .menu-nav-categories {
     background-color: var(--bg-dark);
     display: flex;
@@ -609,9 +607,9 @@ main {
 .mt-05 { margin-top: 0.4rem; }
 .mt-1 { margin-top: 1rem; }
 
-/* =========================================
+/* 
    PÁGINA DE CONTACTO (EL TORITO)
-========================================= */
+ */
 
 .contact-hero {
     background: radial-gradient(circle at center, #991b1b 0%, var(--bg-accent) 100%);
@@ -776,7 +774,7 @@ main {
     color: var(--bg-accent);
 }
 
-/* Banner Reservar Mesa Ahora -> WhatsApp */
+/* Banner Reservar Mesa Ahora - WhatsApp */
 .reserve-banner {
     background-color: var(--bg-dark);
     color: var(--text-light);
@@ -804,9 +802,8 @@ main {
     font-size: 0.95rem;
 }
 
-/* =========================================
-   PÁGINA DE PROMOCIONES (EL TORITO)
-========================================= */
+/* 
+   PÁGINA DE PROMOCIONES (EL TORITO) */
 
 .promo-hero {
     background: radial-gradient(circle at center, #991b1b 0%, var(--bg-accent) 100%);
