@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 
 <head>
-    <title>El Torito Restaurante</title>
+    <title>El Torito Restaurante | Parrillada y Tradición en Danlí</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/script.js" defer></script>
 </head>
 
 <body>
@@ -24,7 +28,7 @@
 
         <nav class="hidden">
             <ul>
-                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html" class="active">Inicio</a></li>
                 <li><a href="menu.html">Menú</a></li>
                 <li><a href="promociones.html">Promociones</a></li>
                 <li><a href="nosotros.html">Nosotros</a></li>
@@ -35,8 +39,82 @@
         </nav>
     </header>
 
-    <main>
+    <main class="menu-page">
+     
+        <section class="menu-hero">
+            <div class="hero-ornament">✦ PARRILLADA Y RESTAURANTE ✦</div>
+            <h2>Las Mejores Carnes de Honduras</h2>
+            <p class="hero-tagline">Cortes al carbón, sabor tradicional y ambiente familiar</p>
+            <div class="hero-divider"><span>❖</span></div>
+            <p class="hero-note">CA-6, salida a Tegucigalpa, Danlí, El Paraíso</p>
+        </section>
 
+        <div class="index-barra-oscura" aria-hidden="true"></div>
+
+
+        <section class="promo-container">
+            <div class="section-heading">
+                <span class="section-sub">NUESTRA ESENCIA</span>
+                <h3 class="category-title">Favoritos de la Casa</h3>
+            </div>
+
+            <div class="promo-grid">
+                <article class="promo-card">
+                    <div class="promo-img-wrap">
+                        <img src="img/trozo-gigante.jpg" alt="Cortes a la parrilla en El Torito" />
+                        <span class="promo-badge">LA PARRILLA</span>
+                    </div>
+                    <div class="promo-body">
+                        <h4>Cortes al Carbón</h4>
+                        <p class="promo-desc">
+                            Churrasco El Torito, Trozo Gigante, Lomito, Entrecot y parrilladas preparadas al término que prefieras.
+                        </p>
+                        <a href="menu.html#parrilla" class="btn-promo">VER CORTES</a>
+                    </div>
+                </article>
+
+                <article class="promo-card">
+                    <div class="promo-img-wrap">
+                        <img src="img/asado-personal.jpeg" alt="Especialidades de Mar y Tierra" />
+                        <span class="promo-badge">MAR Y TIERRA</span>
+                    </div>
+                    <div class="promo-body">
+                        <h4>Res, Camarones y Pescado</h4>
+                        <p class="promo-desc">
+                            Combinaciones como Torito Especial, brochetas mixtas, camarones al ajillo o a la parrilla y filetes de pescado.
+                        </p>
+                        <a href="menu.html#mar-tierra" class="btn-promo">VER MAR Y TIERRA</a>
+                    </div>
+                </article>
+
+                <article class="promo-card">
+                    <div class="promo-img-wrap">
+                        <img src="img/anafre.jpg" alt="Entradas y tradiciones hondureñas" />
+                        <span class="promo-badge">TRADICIÓN</span>
+                    </div>
+                    <div class="promo-body">
+                        <h4>Entradas y Promos</h4>
+                        <p class="promo-desc">
+                            Abre apetito con nuestro anafre, chorizos a la parrilla o cremas, y descubre las promociones vigentes.
+                        </p>
+                        <a href="promociones.html" class="btn-promo">VER PROMOCIONES</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+
+        <section class="reserve-banner">
+            <div class="reserve-banner-inner">
+                <span class="section-sub">HISTORIA Y FAMILIA</span>
+                <h2>Tradición que se Comparte en la Mesa</h2>
+                <p>
+                    Nacido del esfuerzo familiar y el legado de Doña Celina y Don Octavio, El Torito combina cortes seleccionados, atención cálida y un espacio ideal para reuniones y celebraciones.
+                </p>
+                <a href="nosotros.html" class="btn-contact">CONOCE NUESTRA HISTORIA</a>
+            </div>
+        </section>
     </main>
 
     <footer>

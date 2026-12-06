@@ -1148,3 +1148,10 @@ main {
         grid-template-columns: 1fr;
     }
 }
+
+.index-barra-oscura {
+    background-color: var(--bg-dark);
+    min-height: 46px;
+    width: 100%;
+    border-bottom: 2px solid var(--gold);
+}
