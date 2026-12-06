@@ -5,8 +5,54 @@
     <title>Galería | El Torito Restaurante</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/script.js" defer></script>
+    <style>
+        /* Estilos de la Galería. Usan los colores del sitio y, si no existen, estos de respaldo */
+        .gal-hero { background: radial-gradient(circle at center, #991b1b 0%, var(--bg-accent, #7f1d1d) 100%); color: var(--text-light, #f0eee9); text-align: center; padding: 56px 16px 48px; border-bottom: 4px solid var(--gold, #c2882b); position: relative; }
+        .gal-hero::after { content: ""; position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%); width: 120px; height: 4px; background: var(--bg-dark, #1c1917); }
+        .gal-etiqueta { text-transform: uppercase; letter-spacing: .3em; font-size: .78rem; color: var(--gold, #c2882b); margin-bottom: 12px; }
+        .gal-hero h2 { color: #ffffff; font-family: 'Playfair Display', Georgia, serif; font-size: 3.2rem; font-weight: 700; letter-spacing: .04em; }
+        .gal-divisor { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--gold, #c2882b); margin: 14px 0; }
+        .gal-divisor::before, .gal-divisor::after { content: ""; width: 70px; height: 1px; background: var(--gold, #c2882b); }
+        .gal-hero p { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.2rem; opacity: .95; }
+
+        .gal-filtros { background: var(--bg-dark, #1c1917); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 34px; padding: 18px 16px; }
+        .gal-filtros button { font: inherit; letter-spacing: .12em; text-transform: uppercase; font-size: .82rem; background: none; border: none; border-bottom: 2px solid transparent; color: var(--text-light, #f0eee9); padding: 8px 2px; cursor: pointer; transition: color .25s, border-color .25s; }
+        .gal-filtros button:hover { color: var(--gold, #c2882b); }
+        .gal-filtros button.activo { color: var(--gold, #c2882b); border-bottom-color: var(--gold, #c2882b); }
+
+        .gal-wrap { max-width: 1200px; margin: 0 auto; padding: 48px 16px 64px; }
+        .gal-grid { column-count: 3; column-gap: 20px; }
+        .gal-grid figure { position: relative; margin: 0 0 20px; break-inside: avoid; overflow: hidden; border-radius: 4px; cursor: zoom-in; outline: 1px solid var(--gold, #c2882b); outline-offset: -1px; background: var(--bg-dark, #1c1917); animation: gal-aparece .5s ease both; }
+        .gal-grid figure img { display: block; width: 100%; height: auto; transition: transform .6s ease; }
+        .gal-grid figure:hover img { transform: scale(1.06); }
+        .gal-grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 46px 18px 16px; background: linear-gradient(to top, rgba(28, 25, 23, .92), rgba(28, 25, 23, 0)); color: var(--text-light, #f0eee9); transform: translateY(100%); opacity: 0; transition: transform .35s ease, opacity .35s ease; }
+        .gal-grid figure:hover figcaption, .gal-grid figure:focus-visible figcaption { transform: translateY(0); opacity: 1; }
+        .gal-grid figcaption small { display: block; text-transform: uppercase; letter-spacing: .2em; font-size: .68rem; color: var(--gold, #c2882b); margin-bottom: 4px; }
+        .gal-grid figcaption b { font-family: 'Playfair Display', Georgia, serif; font-size: 1.15rem; font-weight: 700; }
+        .gal-oculto { display: none !important; }
+        @keyframes gal-aparece { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        @media (hover: none) { .gal-grid figcaption { transform: none; opacity: 1; } }
+        @media (max-width: 900px) { .gal-grid { column-count: 2; } .gal-hero h2 { font-size: 2.5rem; } }
+        @media (max-width: 560px) { .gal-grid { column-count: 1; } .gal-filtros { gap: 4px 20px; } }
+
+        #gal-visor { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(15, 12, 11, .95); flex-direction: column; align-items: center; justify-content: center; padding: 24px 70px; }
+        #gal-visor.abierto { display: flex; }
+        #gal-visor img { max-width: 100%; max-height: 74vh; border: 2px solid var(--gold, #c2882b); border-radius: 4px; }
+        #gal-visor .gal-pie { text-align: center; margin-top: 16px; color: var(--text-light, #f0eee9); }
+        #gal-visor .gal-pie b { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; }
+        #gal-visor .gal-pie span { color: var(--gold, #c2882b); font-size: .85rem; letter-spacing: .15em; }
+        #gal-visor button { position: absolute; background: none; border: 1px solid var(--gold, #c2882b); color: var(--gold, #c2882b); cursor: pointer; border-radius: 50%; width: 46px; height: 46px; font-size: 1.4rem; line-height: 1; transition: background .25s, color .25s; }
+        #gal-visor button:hover { background: var(--gold, #c2882b); color: var(--bg-dark, #1c1917); }
+        #gal-cerrar { top: 18px; right: 22px; }
+        #gal-ant { left: 14px; top: 50%; transform: translateY(-50%); }
+        #gal-sig { right: 14px; top: 50%; transform: translateY(-50%); }
+        @media (max-width: 560px) { #gal-visor { padding: 24px 12px; } #gal-ant { top: auto; bottom: 18px; left: 22px; transform: none; } #gal-sig { top: auto; bottom: 18px; right: 22px; transform: none; } }
+    </style>
 </head>
 
 <body>
@@ -29,15 +75,55 @@
                 <li><a href="menu.html">Menú</a></li>
                 <li><a href="promociones.html">Promociones</a></li>
                 <li><a href="nosotros.html">Nosotros</a></li>
-                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="galeria.html" class="active">Galería</a></li>
                 <li><a href="reservas.html">Reservas</a></li>
                 <li><a href="contacto.html">Contacto</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
+    <main class="menu-page">
+        <section class="gal-hero">
+            <div class="gal-etiqueta">Parrillada y Restaurante</div>
+            <h2>Galería</h2>
+            <div class="gal-divisor">✦</div>
+            <p>Las mejores carnes de Honduras</p>
+        </section>
 
+        <nav class="gal-filtros" aria-label="Filtrar fotos">
+            <button class="activo" data-filtro="todas">Todas</button>
+            <button data-filtro="restaurante">Restaurante</button>
+            <button data-filtro="platillos">Platillos</button>
+            <button data-filtro="eventos">Eventos especiales</button>
+            <button data-filtro="ambiente">Ambiente</button>
+        </nav>
+
+        <div class="gal-wrap">
+            <div class="gal-grid">
+                <figure data-cat="restaurante" tabindex="0"><img src="img/restaurante1.png" alt="Nuestra fachada"><figcaption><small>Restaurante</small><b>RESTAURANTE EL TORITO</b></figcaption></figure>
+                <figure data-cat="restaurante" tabindex="0"><img src="img/restaurante2.png" alt="Fachada de El Torito con luces navideñas"><figcaption><small>Restaurante</small><b>RESTAURANTE EL TORITO</b></figcaption></figure>
+                <figure data-cat="ambiente" tabindex="0"><img src="img/ambiente1.png" alt="Salón"><figcaption><small>Ambiente</small><b>Nuestro salón</b></figcaption></figure>
+                <figure data-cat="ambiente" tabindex="0"><img src="img/ambiente2.png" alt="Salón"><figcaption><small>Ambiente</small><b>Nuestro salón</b></figcaption></figure>
+                <figure data-cat="eventos" tabindex="0"><img src="img/evento1.png" alt="Eventos"><figcaption><small>Eventos especiales</small><b>Eventos</b></figcaption></figure>
+                <figure data-cat="eventos" tabindex="0"><img src="img/evento2.png" alt="Eventos"><figcaption><small>Eventos especiales</small><b>Eventos</b></figcaption></figure>
+                <figure data-cat="platillos" tabindex="0"><img src="img/platillo1.png" alt="Parrillada especial"><figcaption><small>Platillos</small><b>Parrillada especial</b></figcaption></figure>
+                <figure data-cat="platillos" tabindex="0"><img src="img/platillo2.png" alt="Churrasco Torito"><figcaption><small>Platillos</small><b>Churrasco Torito</b></figcaption></figure>
+                <figure data-cat="platillos" tabindex="0"><img src="img/platillo3.png" alt="Trozo gigante"><figcaption><small>Platillos</small><b>Trozo gigante</b></figcaption></figure>
+                <figure data-cat="platillos" tabindex="0"><img src="img/platillo4.png" alt="Lomito en trozo"><figcaption><small>Platillos</small><b>Lomito en trozo</b></figcaption></figure>
+                <figure data-cat="platillos" tabindex="0"><img src="img/platillo5.png" alt="Entrecot"><figcaption><small>Platillos</small><b>Entrecot</b></figcaption></figure>
+                <figure data-cat="platillos" tabindex="0"><img src="img/platillo6.png" alt="Milanesa napolitana con camarones a la parrilla"><figcaption><small>Platillos</small><b>Milanesa napolitana con camarones a la parrilla</b></figcaption></figure>
+                <figure data-cat="platillos" tabindex="0"><img src="img/platillo7.png" alt="Plato navideño"><figcaption><small>Platillos</small><b>Plato navideño</b></figcaption></figure>
+                <figure data-cat="platillos" tabindex="0"><img src="img/platillo8.png" alt="Anafre con totopos"><figcaption><small>Platillos</small><b>Anafre</b></figcaption></figure>
+            </div>
+        </div>
+
+        <div id="gal-visor" role="dialog" aria-label="Foto ampliada">
+            <button id="gal-cerrar" aria-label="Cerrar">&times;</button>
+            <button id="gal-ant" aria-label="Foto anterior">&#8249;</button>
+            <img id="gal-visor-img" src="" alt="">
+            <div class="gal-pie"><b id="gal-visor-titulo"></b><span id="gal-visor-cont"></span></div>
+            <button id="gal-sig" aria-label="Foto siguiente">&#8250;</button>
+        </div>
     </main>
 
     <footer>
@@ -50,6 +136,51 @@
             </ul>
         </nav>
     </footer>
+
+    <script>
+        const botones = document.querySelectorAll('.gal-filtros button');
+        const fotos = Array.from(document.querySelectorAll('.gal-grid figure'));
+        const visor = document.getElementById('gal-visor');
+        let visibles = fotos;
+        let actual = 0;
+
+        // Filtrar por categoría
+        botones.forEach(boton => boton.addEventListener('click', () => {
+            botones.forEach(b => b.classList.remove('activo'));
+            boton.classList.add('activo');
+            const filtro = boton.dataset.filtro;
+            fotos.forEach(f => f.classList.toggle('gal-oculto', filtro !== 'todas' && f.dataset.cat !== filtro));
+            visibles = fotos.filter(f => !f.classList.contains('gal-oculto'));
+        }));
+
+        // Mostrar una foto en grande
+        function mostrar(i) {
+            actual = (i + visibles.length) % visibles.length;
+            const f = visibles[actual];
+            const img = f.querySelector('img');
+            document.getElementById('gal-visor-img').src = img.src;
+            document.getElementById('gal-visor-img').alt = img.alt;
+            document.getElementById('gal-visor-titulo').textContent = f.querySelector('b').textContent;
+            document.getElementById('gal-visor-cont').textContent = (actual + 1) + ' / ' + visibles.length;
+            visor.classList.add('abierto');
+        }
+
+        fotos.forEach(f => {
+            f.addEventListener('click', () => mostrar(visibles.indexOf(f)));
+            f.addEventListener('keydown', e => { if (e.key === 'Enter') mostrar(visibles.indexOf(f)); });
+        });
+
+        document.getElementById('gal-ant').addEventListener('click', () => mostrar(actual - 1));
+        document.getElementById('gal-sig').addEventListener('click', () => mostrar(actual + 1));
+        document.getElementById('gal-cerrar').addEventListener('click', () => visor.classList.remove('abierto'));
+        visor.addEventListener('click', e => { if (e.target === visor) visor.classList.remove('abierto'); });
+        document.addEventListener('keydown', e => {
+            if (!visor.classList.contains('abierto')) return;
+            if (e.key === 'Escape') visor.classList.remove('abierto');
+            if (e.key === 'ArrowLeft') mostrar(actual - 1);
+            if (e.key === 'ArrowRight') mostrar(actual + 1);
+        });
+    </script>
 </body>
 
 </html>
