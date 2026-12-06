@@ -5,15 +5,62 @@
     <title>Política de Privacidad | El Torito Restaurante</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap)" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/script.js" defer></script>
+    <style>
+        .info-page-container {
+            max-width: 900px;
+            margin: 2.5rem auto 4rem auto;
+            padding: 0 1.5rem;
+            font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+            color: #2b2b2b;
+            line-height: 1.7;
+        }
+        .legal-card {
+            background: #ffffff;
+            border-top: 4px solid #8b0000;
+            border-radius: 8px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            padding: 2.5rem 2rem;
+            margin-bottom: 2rem;
+        }
+        .legal-card h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: #1a1a1a;
+            font-size: 1.45rem;
+            margin-top: 0;
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 0.4rem;
+        }
+        .legal-card p, .legal-card ul {
+            margin-bottom: 1rem;
+            font-size: 0.98rem;
+        }
+        .legal-card ul {
+            padding-left: 1.5rem;
+        }
+        .legal-card li {
+            margin-bottom: 0.5rem;
+        }
+        .last-update {
+            font-size: 0.9rem;
+            color: #777;
+            text-align: right;
+            margin-top: -1rem;
+            margin-bottom: 2rem;
+        }
+    </style>
 </head>
 
 <body>
     <header>
         <div class="brand-section">
             <a href="index.html" class="brand-link">
-                <img src="img/small_logo.jpg" alt="Logo El Torito" />
+                <img src="img/logo.jpg" alt="Logo El Torito" />
                 <h1>El Torito</h1>
             </a>
             <button type="button" class="hmb-button" aria-label="Abrir menú de navegación">
@@ -36,8 +83,49 @@
         </nav>
     </header>
 
-    <main>
+    <main class="menu-page">
+        <section class="menu-hero">
+            <div class="hero-ornament">✦ COMPROMISO Y TRANSPARENCIA ✦</div>
+            <h2>Política de Privacidad</h2>
+            <p class="hero-tagline">Protección y cuidado de tus datos personales</p>
+            <div class="hero-divider"><span>❖</span></div>
+            <p class="hero-note">El Torito Restaurante • Parrillada y Tradición</p>
+        </section>
 
+        <div class="info-page-container">
+            <p class="last-update">Última actualización: Diciembre 2026</p>
+
+            <article class="legal-card">
+                <h3>1. Información que recopilamos</h3>
+                <p>En <strong>El Torito Restaurante</strong> recopilamos información de nuestros clientes con el único fin de brindar una experiencia gastronómica personalizada y eficiente. Los datos pueden incluir:</p>
+                <ul>
+                    <li>Nombre y apellidos.</li>
+                    <li>Información de contacto (número de teléfono, WhatsApp y correo electrónico).</li>
+                    <li>Detalles para la gestión de reservas (fecha, hora, número de comensales y preferencias especiales).</li>
+                    <li>Consultas o comentarios enviados a través de nuestro formulario de contacto.</li>
+                </ul>
+            </article>
+
+            <article class="legal-card">
+                <h3>2. Finalidad del uso de los datos</h3>
+                <p>La información recopilada es utilizada estrictamente para:</p>
+                <ul>
+                    <li>Confirmar, gestionar y recordar reservaciones en nuestras mesas o eventos privados.</li>
+                    <li>Responder a dudas, quejas, sugerencias o solicitudes de presupuestos para banquetes.</li>
+                    <li>Informar sobre promociones de temporada, cortes especiales o eventos, únicamente si has manifestado tu consentimiento para recibirlo.</li>
+                </ul>
+            </article>
+
+            <article class="legal-card">
+                <h3>3. Protección y confidencialidad</h3>
+                <p>Nos comprometemos a no vender, alquilar ni compartir tu información personal con terceros para fines comerciales. Implementamos medidas técnicas y organizativas adecuadas para proteger tus datos contra accesos no autorizados, pérdidas o alteraciones.</p>
+            </article>
+
+            <article class="legal-card">
+                <h3>4. Derechos del usuario y contacto</h3>
+                <p>Tienes derecho en todo momento a acceder, rectificar o solicitar la eliminación de tus datos personales de nuestras listas de contacto o sistemas de reservas. Para ejercer estos derechos, puedes comunicarte directamente a través de nuestra sección de <a href="contacto.html" style="color: #8b0000; font-weight: 600;">Contacto</a> o visitarnos directamente en nuestras instalaciones.</p>
+            </article>
+        </div>
     </main>
 
     <footer>
@@ -46,7 +134,7 @@
             <ul>
                 <li><a href="blog.html">Blog</a></li>
                 <li><a href="preguntasfrecuentes.html">Preguntas Frecuentes</a></li>
-                <li><a href="politicaprivacidad.html">Política de Privacidad</a></li>
+                <li><a href="politicaprivacidad.html" class="active">Política de Privacidad</a></li>
             </ul>
         </nav>
     </footer>
