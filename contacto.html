@@ -4,10 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contacto | El Torito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <script src="js/script.js" defer></script>
 </head>
-<body>
+<body class="menu-page">
 
   <header>
     <div class="brand-section">
@@ -35,108 +38,110 @@
     </nav>
   </header>
 
-  <main class="contact-page">
+  <main>
 
-    <!-- HERO DE CONTACTO -->
-    <section class="contact-hero">
-      <div class="contact-hero-inner">
-        <img src="img/logo.jpg" alt="El Torito Parrillada y Restaurante" class="contact-logo" />
-        <p class="hero-ornament">EL TORITO • DANLÍ</p>
-        <h2>CONTÁCTANOS</h2>
-        <p class="hero-tagline">Las mejores carnes de Honduras</p>
+    <section class="menu-hero">
+      <p class="hero-ornament">✦ PARRILLADA Y RESTAURANTE ✦</p>
+      <h2>Contáctanos</h2>
+      <p class="hero-tagline">Las mejores carnes de Honduras</p>
+      <div class="hero-divider">
+        <span>❖</span>
       </div>
+      <p class="hero-note">Danlí, El Paraíso • Atención todos los días</p>
     </section>
 
-    <!-- INFORMACIÓN Y FORMULARIO -->
-    <section class="contact-container">
-      <div class="contact-grid">
+    <div class="index-barra-oscura"></div>
 
-        <!-- DATOS DE CONTACTO -->
-        <div class="contact-info-box">
-          <span class="section-sub">MANTENGÁMONOS EN CONTACTO</span>
+    <section class="cp-section">
+      <div class="section-heading">
+        <span class="section-sub">MANTENGÁMONOS EN CONTACTO</span>
+        <h3 class="category-title">Información y Mensajes</h3>
+      </div>
+
+      <div class="cp-grid-2">
+        <div class="cp-box">
           <h3>Información de Contacto</h3>
-          <p class="contact-intro">
-            Visítanos o escríbenos para consultas, eventos o pedidos especiales.
-          </p>
+          <p>Visítanos o escríbenos para consultas, eventos o pedidos especiales.</p>
 
-          <div class="contact-item">
+          <div class="cp-item">
             <strong>Ubicación</strong>
-            <p>2CH8+2VG, CA-6, Danlí, El Paraíso, salida a Tegucigalpa frente donde era cohderfor</p>
+            <p>2CH8+2VG, CA-6, Danlí, El Paraíso, salida a Tegucigalpa frente donde era cohderfor.</p>
           </div>
 
-          <div class="contact-item">
+          <div class="cp-item">
             <strong>Teléfonos</strong>
-            <p>Línea fija: <a href="tel:27632559">2763-2559</a></p>
-            <p>WhatsApp: <a href="https://wa.me/50432844424" target="_blank">+504 3284-4424</a></p>
+            <p>Línea fija: <a href="tel:27632559" class="blog-link">2763-2559</a></p>
+            <p>WhatsApp: <a href="https://wa.me/50432844424" target="_blank" class="blog-link">+504 3284-4424</a></p>
           </div>
 
-          <div class="contact-item">
+          <div class="cp-item">
             <strong>Correo electrónico</strong>
-            <p><a href="mailto:resttoritodanli@gmail.com">resttoritodanli@gmail.com</a></p>
+            <p><a href="mailto:resttoritodanli@gmail.com" class="blog-link">resttoritodanli@gmail.com</a></p>
           </div>
 
-          <div class="contact-item">
+          <div class="cp-item">
             <strong>Horarios</strong>
-            <p>Lunes a domingo: 10:00 am a 3:00 pm y de 6:00 pm a 9:00 pm</p>
+            <p>Lunes a domingo: 10:00 am a 3:00 pm y de 6:00 pm a 9:00 pm.</p>
           </div>
 
-          <div class="contact-item">
+          <div class="cp-item">
             <strong>Redes sociales</strong>
-            <div class="contact-socials">
-              <a href="https://www.facebook.com/p/Restaurante-El-Torito-Danli-100054572013976/" target="_blank">Facebook</a>
-              <span>•</span>
-              <a href="https://www.instagram.com/eltorito_honduras/" target="_blank">Instagram</a>
-            </div>
+            <p>
+              <a href="https://www.facebook.com/p/Restaurante-El-Torito-Danli-100054572013976/" target="_blank" class="blog-link">Facebook</a>
+              •
+              <a href="https://www.instagram.com/eltorito_honduras/" target="_blank" class="blog-link">Instagram</a>
+            </p>
           </div>
         </div>
 
-        <!-- FORMULARIO -->
-        <div class="contact-form-box">
-          <h3>Tus Datos</h3>
-          <p class="contact-intro">Déjanos tu mensaje y nos pondremos en contacto contigo.</p>
+        <div class="cp-box">
+          <h3>Envíanos un Mensaje</h3>
+          <p>Déjanos tu mensaje y nos pondremos en contacto contigo.</p>
 
-          <form id="contactForm">
-            <div class="form-group">
+          <form id="contactForm" class="mt-1" novalidate>
+            <div class="reserva-field">
               <label for="name">Nombre *</label>
-              <input type="text" id="name" name="name" placeholder="Tu nombre" required />
+              <input type="text" id="name" name="name" placeholder="Tu nombre completo" required />
             </div>
 
-            <div class="form-group">
+            <div class="reserva-field">
               <label for="email">Correo electrónico *</label>
               <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required />
             </div>
 
-            <div class="form-group">
+            <div class="reserva-field">
               <label for="subject">Asunto *</label>
-              <input type="text" id="subject" name="subject" placeholder="Asunto" required />
+              <input type="text" id="subject" name="subject" placeholder="Consulta, evento o pedido" required />
             </div>
 
-            <div class="form-group">
+            <div class="reserva-field">
               <label for="message">Comentarios / Preguntas *</label>
-              <textarea id="message" name="message" rows="5" placeholder="Escribe tu mensaje..." required></textarea>
+              <textarea id="message" name="message" rows="4" placeholder="Escribe tu mensaje..." required></textarea>
             </div>
 
-            <button type="submit" class="btn-contact">ENVIAR MENSAJE</button>
-            <p id="formStatus" class="form-status"></p>
+            <button type="submit" class="reserva-btn">ENVIAR MENSAJE</button>
+            <p id="formStatus" class="reserva-mensaje mt-05"></p>
           </form>
         </div>
-
       </div>
     </section>
 
-    <!-- BANNER RESERVAR MESA AHORA -> WHATSAPP DIRECTO -->
-    <section class="reserve-banner">
-      <div class="reserve-banner-inner">
-        <span class="section-sub">RESERVACIONES</span>
-        <h2>Reservar Mesa Ahora</h2>
-        <p>Escríbenos directamente a nuestro WhatsApp +504 3284-4424 para apartar tu mesa.</p>
-        <a
-          href="https://wa.me/50432844424?text=Hola%20El%20Torito,%20quisiera%20reservar%20una%20mesa."
-          target="_blank"
-          class="btn-contact"
-        >
-          RESERVAR MESA AHORA
-        </a>
+    <section class="cp-section">
+      <div class="doneness-guide">
+        <div class="doneness-header">
+          <span>RESERVACIONES DIRECTAS</span>
+          <h3>Reservar Mesa Ahora</h3>
+          <p class="mt-05">Escríbenos directamente a nuestro WhatsApp +504 3284-4424 para apartar tu mesa.</p>
+          <div class="mt-1">
+            <a
+              href="https://wa.me/50432844424?text=Hola%20El%20Torito,%20quisiera%20reservar%20una%20mesa."
+              target="_blank"
+              class="reserva-btn cp-btn-auto"
+            >
+              RESERVAR MESA AHORA
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -146,24 +151,12 @@
     <p>© 2026 El Torito Restaurante. Todos los derechos reservados.</p>
     <nav>
       <ul>
-        <li><a href="https://www.facebook.com/p/Restaurante-El-Torito-Danli-100054572013976/" target="_blank">Facebook</a></li>
-        <li><a href="https://www.instagram.com/eltorito_honduras/" target="_blank">Instagram</a></li>
-        <li><a href="https://wa.me/50432844424" target="_blank">WhatsApp</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="preguntasfrecuentes.html">Preguntas Frecuentes</a></li>
+        <li><a href="politicaprivacidad.html">Política de Privacidad</a></li>
       </ul>
     </nav>
   </footer>
 
-  <script>
-    const contactForm = document.getElementById("contactForm");
-    const formStatus = document.getElementById("formStatus");
-    if (contactForm && formStatus) {
-      contactForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("name").value.trim();
-        formStatus.textContent = `Gracias, ${name}. Tu mensaje ha sido registrado para resttoritodanli@gmail.com.`;
-        contactForm.reset();
-      });
-    }
-  </script>
 </body>
 </html>

@@ -4,10 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Promociones | El Torito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <script src="js/script.js" defer></script>
 </head>
-<body>
+<body class="menu-page">
 
   <header>
     <div class="brand-section">
@@ -35,115 +38,117 @@
     </nav>
   </header>
 
-  <main class="promo-page">
+  <main>
 
-    <!-- HERO DE PROMOCIONES -->
-    <section class="promo-hero">
-      <div class="promo-hero-inner">
-        <img src="img/logo.jpg" alt="El Torito Parrillada y Restaurante" class="promo-logo" />
-        <p class="hero-ornament">EL TORITO • DANLÍ</p>
-        <h2>PROMOCIONES</h2>
-        <p class="hero-tagline">Las mejores carnes de Honduras a tu mesa</p>
-        <div class="hero-divider">
-          <span>★</span>
-        </div>
-        <p class="hero-note">Válidas en restaurante y pedidos por WhatsApp • Sujetas a disponibilidad</p>
+    <section class="menu-hero">
+      <p class="hero-ornament">✦ PARRILLADA Y RESTAURANTE ✦</p>
+      <h2>Promociones</h2>
+      <p class="hero-tagline">Las mejores carnes de Honduras a tu mesa</p>
+      <div class="hero-divider">
+        <span>❖</span>
       </div>
+      <p class="hero-note">Válidas en restaurante y pedidos por WhatsApp • Sujetas a disponibilidad</p>
     </section>
 
-    <!-- TARJETAS DE PROMOCIONES -->
-    <section class="promo-container">
+    <nav class="menu-nav-categories" aria-label="Filtrar promociones">
+      <a href="#todas" class="cp-filter cp-active" data-filter="todas">Todas las Promos</a>
+      <a href="#fin-de-semana" class="cp-filter" data-filter="fin-de-semana">Fin de Semana</a>
+      <a href="#almuerzo" class="cp-filter" data-filter="almuerzo">Almuerzos</a>
+      <a href="#noches" class="cp-filter" data-filter="noches">Noches de Parrilla</a>
+    </nav>
+
+    <section class="cp-section">
       <div class="section-heading">
         <span class="section-sub">OFERTAS ESPECIALES</span>
         <h3 class="category-title">Promos del Restaurante</h3>
       </div>
 
-      <div class="promo-grid">
+      <div class="cp-promo-grid" id="promoGrid">
 
-        <!-- PROMO 1 -->
-        <article class="promo-card">
-          <div class="promo-img-wrap">
-            <img src="img/parrillada-especial.jpg" alt="Parrillada familiar en El Torito" />
-            <span class="promo-badge">FIN DE SEMANA</span>
-          </div>
-          <div class="promo-body">
-            <h4>Parrillada Familiar El Torito</h4>
-            <p class="promo-desc">
+        <article class="cp-promo-card" data-category="fin-de-semana">
+          <img src="img/parrillada-especial.jpg" alt="Parrillada Familiar El Torito" />
+          <div class="cp-promo-body">
+            <span class="blog-date">FIN DE SEMANA</span>
+            <h3>Parrillada Familiar El Torito</h3>
+            <p>
               Cortes selectos a la parrilla, chorizo, chismol, tortillas recién hechas y guarniciones ideales para compartir.
             </p>
-            <p class="promo-schedule"><strong>Horario:</strong> 10:00 am – 3:00 pm y 6:00 pm – 9:00 pm</p>
-            <a
-              href="https://wa.me/50432844424?text=Hola%20El%20Torito,%20quisiera%20pedir%20la%20promoci%C3%B3n%20Parrillada%20Familiar."
-              target="_blank"
-              class="btn-promo"
-            >
-              PEDIR POR WHATSAPP
-            </a>
+            <p class="mt-05"><strong>Horario:</strong> 10:00 am – 3:00 pm y 6:00 pm – 9:00 pm</p>
+            <div class="cp-promo-end">
+              <a
+                href="https://wa.me/50432844424?text=Hola%20El%20Torito,%20quisiera%20pedir%20la%20promoci%C3%B3n%20Parrillada%20Familiar."
+                target="_blank"
+                class="blog-link"
+              >
+                Pedir por WhatsApp →
+              </a>
+            </div>
           </div>
         </article>
 
-        <!-- PROMO 2 -->
-        <article class="promo-card">
-          <div class="promo-img-wrap">
-            <img src="img/asado-personal.jpeg" alt="Almuerzo ejecutivo a la parrilla" />
-            <span class="promo-badge">ALMUERZO</span>
-          </div>
-          <div class="promo-body">
-            <h4>Almuerzo Parrillero del Día</h4>
-            <p class="promo-desc">
+        <article class="cp-promo-card" data-category="almuerzo">
+          <img src="img/asado-personal.jpeg" alt="Almuerzo Parrillero del Día" />
+          <div class="cp-promo-body">
+            <span class="blog-date">ALMUERZO</span>
+            <h3>Almuerzo Parrillero del Día</h3>
+            <p>
               Corte de res al término de tu elección acompañado de frijoles, arroz, ensalada fresca y bebida natural.
             </p>
-            <p class="promo-schedule"><strong>Horario:</strong> Lunes a domingo de 10:00 am a 3:00 pm</p>
-            <a
-              href="https://wa.me/50432844424?text=Hola%20El%20Torito,%20quisiera%20consultar%20el%20Almuerzo%20Parrillero%20del%20D%C3%ADa."
-              target="_blank"
-              class="btn-promo"
-            >
-              PEDIR POR WHATSAPP
-            </a>
+            <p class="mt-05"><strong>Horario:</strong> Lunes a domingo de 10:00 am a 3:00 pm</p>
+            <div class="cp-promo-end">
+              <a
+                href="https://wa.me/50432844424?text=Hola%20El%20Torito,%20quisiera%20consultar%20el%20Almuerzo%20Parrillero%20del%20D%C3%ADa."
+                target="_blank"
+                class="blog-link"
+              >
+                Pedir por WhatsApp →
+              </a>
+            </div>
           </div>
         </article>
 
-        <!-- PROMO 3 -->
-        <article class="promo-card">
-          <div class="promo-img-wrap">
-            <img src="img/churrasco-argentino.jpg" alt="Cena especial en pareja o grupo" />
-            <span class="promo-badge">NOCHES</span>
-          </div>
-          <div class="promo-body">
-            <h4>Noche de Cortes &amp; Parrilla</h4>
-            <p class="promo-desc">
+        <article class="cp-promo-card" data-category="noches">
+          <img src="img/churrasco-argentino.jpg" alt="Noche de Cortes y Parrilla" />
+          <div class="cp-promo-body">
+            <span class="blog-date">NOCHES</span>
+            <h3>Noche de Cortes &amp; Parrilla</h3>
+            <p>
               Disfruta de nuestras carnes asadas al carbón en un ambiente acogedor sobre la CA-6 en Danlí.
             </p>
-            <p class="promo-schedule"><strong>Horario:</strong> Lunes a domingo de 6:00 pm a 9:00 pm</p>
-            <a
-              href="https://wa.me/50432844424?text=Hola%20El%20Torito,%20quisiera%20reservar%20o%20consultar%20la%20Noche%20de%20Cortes."
-              target="_blank"
-              class="btn-promo"
-            >
-              CONSULTAR PROMO
-            </a>
+            <p class="mt-05"><strong>Horario:</strong> Lunes a domingo de 6:00 pm a 9:00 pm</p>
+            <div class="cp-promo-end">
+              <a
+                href="https://wa.me/50432844424?text=Hola%20El%20Torito,%20quisiera%20reservar%20o%20consultar%20la%20Noche%20de%20Cortes."
+                target="_blank"
+                class="blog-link"
+              >
+                Consultar Promo →
+              </a>
+            </div>
           </div>
         </article>
 
       </div>
     </section>
 
-    <!-- BANNER RESERVAR MESA / WHATSAPP -->
-    <section class="reserve-banner">
-      <div class="reserve-banner-inner">
-        <span class="section-sub">PEDIDOS Y RESERVACIONES</span>
-        <h2>¿Quieres aprovechar una promo hoy?</h2>
-        <p>
-          Escríbenos al WhatsApp +504 3284-4424 o llámanos al 2763-2559. Estamos en Danlí, El Paraíso, salida a Tegucigalpa frente donde era cohderfor.
-        </p>
-        <a
-          href="https://wa.me/50432844424?text=Hola%20El%20Torito,%20quisiera%20informaci%C3%B3n%20sobre%20las%20promociones%20vigentes."
-          target="_blank"
-          class="btn-contact"
-        >
-          ESCRIBIR POR WHATSAPP
-        </a>
+    <section class="cp-section">
+      <div class="doneness-guide">
+        <div class="doneness-header">
+          <span>PEDIDOS Y RESERVACIONES</span>
+          <h3>¿Quieres aprovechar una promo hoy?</h3>
+          <p class="mt-05">
+            Escríbenos al WhatsApp +504 3284-4424 o llámanos al 2763-2559. Estamos en Danlí, El Paraíso, salida a Tegucigalpa frente donde era cohderfor.
+          </p>
+          <div class="mt-1">
+            <a
+              href="https://wa.me/50432844424?text=Hola%20El%20Torito,%20quisiera%20informaci%C3%B3n%20sobre%20las%20promociones%20vigentes."
+              target="_blank"
+              class="reserva-btn cp-btn-auto"
+            >
+              ESCRIBIR POR WHATSAPP
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -153,9 +158,9 @@
     <p>© 2026 El Torito Restaurante. Todos los derechos reservados.</p>
     <nav>
       <ul>
-        <li><a href="https://www.facebook.com/p/Restaurante-El-Torito-Danli-100054572013976/" target="_blank">Facebook</a></li>
-        <li><a href="https://www.instagram.com/eltorito_honduras/" target="_blank">Instagram</a></li>
-        <li><a href="https://wa.me/50432844424" target="_blank">WhatsApp</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="preguntasfrecuentes.html">Preguntas Frecuentes</a></li>
+        <li><a href="politicaprivacidad.html">Política de Privacidad</a></li>
       </ul>
     </nav>
   </footer>
