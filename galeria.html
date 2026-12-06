@@ -12,18 +12,10 @@
     <script src="js/script.js" defer></script>
     <style>
         /* Estilos de la Galería. Usan los colores del sitio y, si no existen, estos de respaldo */
-        .gal-hero { background: radial-gradient(circle at center, #991b1b 0%, var(--bg-accent, #7f1d1d) 100%); color: var(--text-light, #f0eee9); text-align: center; padding: 56px 16px 48px; border-bottom: 4px solid var(--gold, #c2882b); position: relative; }
-        .gal-hero::after { content: ""; position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%); width: 120px; height: 4px; background: var(--bg-dark, #1c1917); }
-        .gal-etiqueta { text-transform: uppercase; letter-spacing: .3em; font-size: .78rem; color: var(--gold, #c2882b); margin-bottom: 12px; }
-        .gal-hero h2 { color: #ffffff; font-family: 'Playfair Display', Georgia, serif; font-size: 3.2rem; font-weight: 700; letter-spacing: .04em; }
-        .gal-divisor { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--gold, #c2882b); margin: 14px 0; }
-        .gal-divisor::before, .gal-divisor::after { content: ""; width: 70px; height: 1px; background: var(--gold, #c2882b); }
-        .gal-hero p { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.2rem; opacity: .95; }
 
-        .gal-filtros { background: var(--bg-dark, #1c1917); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 34px; padding: 18px 16px; }
-        .gal-filtros button { font: inherit; letter-spacing: .12em; text-transform: uppercase; font-size: .82rem; background: none; border: none; border-bottom: 2px solid transparent; color: var(--text-light, #f0eee9); padding: 8px 2px; cursor: pointer; transition: color .25s, border-color .25s; }
-        .gal-filtros button:hover { color: var(--gold, #c2882b); }
-        .gal-filtros button.activo { color: var(--gold, #c2882b); border-bottom-color: var(--gold, #c2882b); }
+        /* Botones de filtro: mismo estilo que la barra de categorías del Menú */
+        .menu-nav-categories button { font-family: inherit; background: transparent; color: var(--text-light, #f0eee9); font-size: 0.85rem; font-weight: 600; white-space: nowrap; padding: 0.42rem 0.95rem; border-radius: 4px; border: 1px solid rgba(194, 136, 43, 0.4); cursor: pointer; transition: all 0.25s ease; }
+        .menu-nav-categories button:hover, .menu-nav-categories button.activo { background-color: var(--gold, #c2882b); color: var(--bg-dark, #1c1917); border-color: var(--gold, #c2882b); }
 
         .gal-wrap { max-width: 1200px; margin: 0 auto; padding: 48px 16px 64px; }
         .gal-grid { column-count: 3; column-gap: 20px; }
@@ -37,8 +29,8 @@
         .gal-oculto { display: none !important; }
         @keyframes gal-aparece { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
         @media (hover: none) { .gal-grid figcaption { transform: none; opacity: 1; } }
-        @media (max-width: 900px) { .gal-grid { column-count: 2; } .gal-hero h2 { font-size: 2.5rem; } }
-        @media (max-width: 560px) { .gal-grid { column-count: 1; } .gal-filtros { gap: 4px 20px; } }
+        @media (max-width: 900px) { .gal-grid { column-count: 2; } }
+        @media (max-width: 560px) { .gal-grid { column-count: 1; } }
 
         #gal-visor { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(15, 12, 11, .95); flex-direction: column; align-items: center; justify-content: center; padding: 24px 70px; }
         #gal-visor.abierto { display: flex; }
@@ -83,14 +75,15 @@
     </header>
 
     <main class="menu-page">
-        <section class="gal-hero">
-            <div class="gal-etiqueta">Parrillada y Restaurante</div>
+        <section class="menu-hero">
+            <div class="hero-ornament">✦ PARRILLADA Y RESTAURANTE ✦</div>
             <h2>Galería</h2>
-            <div class="gal-divisor">✦</div>
-            <p>Las mejores carnes de Honduras</p>
+            <p class="hero-tagline">Las mejores carnes de Honduras</p>
+            <div class="hero-divider"><span>❖</span></div>
+            <p class="hero-note">Conoce nuestro restaurante y nuestros platillos</p>
         </section>
 
-        <nav class="gal-filtros" aria-label="Filtrar fotos">
+        <nav class="menu-nav-categories" aria-label="Filtrar fotos">
             <button class="activo" data-filtro="todas">Todas</button>
             <button data-filtro="restaurante">Restaurante</button>
             <button data-filtro="platillos">Platillos</button>
@@ -138,7 +131,7 @@
     </footer>
 
     <script>
-        const botones = document.querySelectorAll('.gal-filtros button');
+        const botones = document.querySelectorAll('.menu-nav-categories button');
         const fotos = Array.from(document.querySelectorAll('.gal-grid figure'));
         const visor = document.getElementById('gal-visor');
         let visibles = fotos;
