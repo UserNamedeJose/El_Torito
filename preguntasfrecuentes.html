@@ -5,15 +5,106 @@
     <title>Preguntas Frecuentes | El Torito Restaurante</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap)" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/script.js" defer></script>
+    <style>
+        .faq-container {
+            max-width: 900px;
+            margin: 2.5rem auto 4rem auto;
+            padding: 0 1.5rem;
+            font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+        }
+        .faq-item {
+            background: #ffffff;
+            border-radius: 8px;
+            margin-bottom: 1.2rem;
+            border: 1px solid #e5e5e5;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .faq-item[open] {
+            border-color: #d4af37;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+        }
+        .faq-question {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            padding: 1.2rem 1.5rem;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            border-left: 5px solid #8b0000;
+        }
+        .faq-question::-webkit-details-marker {
+            display: none;
+        }
+        .faq-question::after {
+            content: '＋';
+            font-family: Arial, sans-serif;
+            font-size: 1.3rem;
+            color: #8b0000;
+            transition: transform 0.2s ease;
+        }
+        .faq-item[open] .faq-question::after {
+            content: '–';
+            color: #d4af37;
+        }
+        .faq-answer {
+            padding: 1.2rem 1.5rem;
+            color: #444;
+            line-height: 1.65;
+            font-size: 0.98rem;
+            border-top: 1px solid #f0f0f0;
+            background: #fafafa;
+        }
+        .faq-contact-card {
+            text-align: center;
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 2.5rem 1.5rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+            border: 1px solid #d4af37;
+        }
+        .faq-contact-card h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: #d4af37;
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 0.8rem;
+        }
+        .btn-gold {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.75rem 1.8rem;
+            background-color: #8b0000;
+            color: #ffffff;
+            text-decoration: none;
+            border: 1px solid #d4af37;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .btn-gold:hover {
+            background-color: #a00000;
+        }
+    </style>
 </head>
 
 <body>
     <header>
         <div class="brand-section">
             <a href="index.html" class="brand-link">
-                <img src="img/small_logo.jpg" alt="Logo El Torito" />
+                <img src="img/logo.jpg" alt="Logo El Torito" />
                 <h1>El Torito</h1>
             </a>
             <button type="button" class="hmb-button" aria-label="Abrir menú de navegación">
@@ -36,8 +127,64 @@
         </nav>
     </header>
 
-    <main>
+    <main class="menu-page">
+        <section class="menu-hero">
+            <div class="hero-ornament">✦ CENTRO DE AYUDA ✦</div>
+            <h2>Preguntas Frecuentes</h2>
+            <p class="hero-tagline">Todo lo que necesitas saber antes de tu visita</p>
+            <div class="hero-divider"><span>❖</span></div>
+            <p class="hero-note">Horarios, reservas, menú y servicios especiales</p>
+        </section>
 
+        <div class="faq-container">
+            <details class="faq-item" open>
+                <summary class="faq-question">¿Es necesario hacer una reservación para visitarnos?</summary>
+                <div class="faq-answer">
+                    <p>No es obligatorio, atendemos por orden de llegada; sin embargo, te recomendamos reservar con antelación, especialmente para fines de semana, celebraciones familiares o grupos grandes para asegurarte la mejor mesa disponible. Puedes hacerlo directamente desde nuestra sección de <a href="reservas.html" style="color: #8b0000; font-weight: 600;">Reservas</a>.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">¿En qué moneda están expresados los precios y cómo se cobran los impuestos?</summary>
+                <div class="faq-answer">
+                    <p>Todos los precios de nuestra carta están detallados en Lempiras hondureños (L.). Conforme a la normativa y las indicaciones de la carta, los precios no incluyen el impuesto sobre ventas (ISV), el cual se reflejará detalladamente en tu factura final.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">¿Puedo elegir el término de cocción de mi corte de carne?</summary>
+                <div class="faq-answer">
+                    <p>¡Por supuesto! Preparamos nuestros cortes al término exacto que prefieras: Vuelta y Vuelta (Blue), Término Medio (Medium Rare), Tres Cuartos (Medium Well) o Bien Cocido (Well Done). En nuestra sección de <a href="menu.html#terminos" style="color: #8b0000; font-weight: 600;">Menú</a> puedes consultar la guía visual de términos de cocción.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">¿Cuentan con opciones vegetarianas o alternativas a las carnes rojas?</summary>
+                <div class="faq-answer">
+                    <p>Sí, ofrecemos variedad de entradas, ensaladas frescas, sopas, opciones de pollo a la parrilla, así como platos de mariscos y pescados dentro de nuestra categoría Mar y Tierra.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">¿Qué métodos de pago aceptan?</summary>
+                <div class="faq-answer">
+                    <p>Aceptamos pagos en efectivo (Lempiras y Dólares sujetos a tasa de cambio vigente) y las principales tarjetas de crédito y débito (Visa, Mastercard, American Express).</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">¿Tienen promociones especiales o descuentos por día?</summary>
+                <div class="faq-answer">
+                    <p>Contamos frecuentemente con paquetes para parrilladas familiares y promociones especiales entre semana. Te invitamos a visitar nuestra página de <a href="promociones.html" style="color: #8b0000; font-weight: 600;">Promociones</a> para conocer las ofertas vigentes.</p>
+                </div>
+            </details>
+
+            <div class="faq-contact-card">
+                <h3>¿Tienes otra consulta?</h3>
+                <p>Nuestro equipo está listo para atenderte y hacer de tu visita una experiencia inigualable.</p>
+                <a href="contacto.html" class="btn-gold">Contáctanos directamente</a>
+            </div>
+        </div>
     </main>
 
     <footer>
@@ -45,7 +192,7 @@
         <nav>
             <ul>
                 <li><a href="blog.html">Blog</a></li>
-                <li><a href="preguntasfrecuentes.html">Preguntas Frecuentes</a></li>
+                <li><a href="preguntasfrecuentes.html" class="active">Preguntas Frecuentes</a></li>
                 <li><a href="politicaprivacidad.html">Política de Privacidad</a></li>
             </ul>
         </nav>
