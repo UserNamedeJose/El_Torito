@@ -5,6 +5,9 @@
     <title>Reservas | El Torito Restaurante</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/script.js" defer></script>
 </head>
@@ -30,14 +33,93 @@
                 <li><a href="promociones.html">Promociones</a></li>
                 <li><a href="nosotros.html">Nosotros</a></li>
                 <li><a href="galeria.html">Galería</a></li>
-                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="reservas.html" class="active">Reservas</a></li>
                 <li><a href="contacto.html">Contacto</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
+    <main class="reserva-page">
+        <section class="menu-hero reserva-hero">
+            <span class="blog-eyebrow">✦ Parrillada y Restaurant ✦</span>
+            <h2>Reserva tu Mesa</h2>
+            <p class="hero-tagline">Te esperamos con las mejores carnes de Honduras</p>
+        </section>
 
+        <section class="reserva-container">
+            <form id="reserva-form" class="reserva-form" novalidate>
+                <h3 class="reserva-title">Datos de la reservación</h3>
+
+                <div class="reserva-row">
+                    <div class="reserva-field">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" required />
+                    </div>
+                    <div class="reserva-field">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="9999-9999" required />
+                    </div>
+                </div>
+
+                <div class="reserva-field">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo" name="correo" required />
+                </div>
+
+                <div class="reserva-row">
+                    <div class="reserva-field">
+                        <label for="fecha">Fecha</label>
+                        <input type="date" id="fecha" name="fecha" required />
+                    </div>
+                    <div class="reserva-field">
+                        <label for="hora">Hora</label>
+                        <input type="time" id="hora" name="hora" min="11:00" max="21:00" required />
+                    </div>
+                    <div class="reserva-field">
+                        <label for="personas">Personas</label>
+                        <input type="number" id="personas" name="personas" min="1" max="20" value="2" required />
+                    </div>
+                </div>
+
+                <div class="reserva-row">
+                    <div class="reserva-field">
+                        <label for="zona">Zona</label>
+                        <select id="zona" name="zona">
+                            <option value="salon">Salón principal</option>
+                            <option value="terraza">Terraza</option>
+                            <option value="privado">Área privada</option>
+                        </select>
+                    </div>
+                    <div class="reserva-field">
+                        <label for="ocasion">Ocasión</label>
+                        <select id="ocasion" name="ocasion">
+                            <option value="ninguna">Ninguna en especial</option>
+                            <option value="cumple">Cumpleaños</option>
+                            <option value="aniversario">Aniversario</option>
+                            <option value="negocios">Negocios</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="reserva-field">
+                    <label for="comentarios">Comentarios (opcional)</label>
+                    <textarea id="comentarios" name="comentarios" rows="3"></textarea>
+                </div>
+
+                <p id="reserva-mensaje" class="reserva-mensaje" role="alert"></p>
+                <button type="submit" class="reserva-btn">Confirmar reserva</button>
+            </form>
+
+            <aside class="reserva-info">
+                <h3 class="reserva-title">Información</h3>
+                <ul>
+                    <li><strong>Horario:</strong> Lunes a domingo, 11:00 a.m. – 9:00 p.m.</li>
+                    <li><strong>Grupos grandes:</strong> más de 10 personas, llamar con anticipación.</li>
+                    <li><strong>Tolerancia:</strong> la mesa se mantiene 15 minutos.</li>
+                    <li><strong>Precios:</strong> expresados en Lempiras (L.), impuesto no incluido.</li>
+                </ul>
+            </aside>
+        </section>
     </main>
 
     <footer>
@@ -50,6 +132,34 @@
             </ul>
         </nav>
     </footer>
+
+    <script>
+        const form = document.getElementById("reserva-form");
+        const mensaje = document.getElementById("reserva-mensaje");
+        const fecha = document.getElementById("fecha");
+
+        // No permitir fechas pasadas
+        fecha.min = new Date().toISOString().split("T")[0];
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            mensaje.className = "reserva-mensaje";
+
+            const telefono = form.telefono.value.trim();
+            if (!form.checkValidity() || !/^[0-9\-\s+]{8,15}$/.test(telefono)) {
+                mensaje.textContent = "Por favor completa todos los campos correctamente.";
+                mensaje.classList.add("error");
+                return;
+            }
+
+            mensaje.textContent = "¡Gracias, " + form.nombre.value.trim() +
+                "! Tu reserva para " + form.personas.value + " persona(s) el " +
+                form.fecha.value + " a las " + form.hora.value + " fue registrada.";
+            mensaje.classList.add("ok");
+            form.reset();
+            form.personas.value = 2;
+        });
+    </script>
 </body>
 
 </html>

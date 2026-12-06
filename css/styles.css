@@ -945,3 +945,209 @@ main {
     background-color: var(--accent-hover);
     color: var(--text-light);
 }
+
+/* BLOG Y RESERVAS */
+
+.blog-page,
+.reserva-page {
+    font-family: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-main);
+}
+
+.blog-hero,
+.reserva-hero {
+    text-align: center;
+    padding: 2.5rem 1rem;
+}
+
+.blog-hero h2,
+.reserva-hero h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--text-light);
+    font-size: 2.6rem;
+    margin: 0.5rem 0;
+}
+
+.blog-eyebrow {
+    display: block;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* ---------- BLOG ---------- */
+.blog-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 1.2rem;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.8rem;
+}
+
+.blog-card {
+    background: #fff;
+    border-top: 4px solid var(--bg-accent);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-4px);
+}
+
+.blog-card img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 2px solid var(--gold);
+}
+
+.blog-card-body {
+    padding: 1.2rem;
+}
+
+.blog-date {
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.blog-card h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--bg-accent);
+    margin: 0.5rem 0;
+}
+
+.blog-link {
+    color: var(--bg-accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.blog-link:hover {
+    color: var(--gold);
+}
+
+/* ---------- RESERVAS ---------- */
+.reserva-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2.5rem 1.2rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.reserva-form,
+.reserva-info {
+    background: #fff;
+    border-top: 4px solid var(--bg-accent);
+    border-radius: 8px;
+    padding: 1.6rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.reserva-info {
+    border-top-color: var(--gold);
+}
+
+.reserva-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--bg-accent);
+    margin-top: 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e5e0d8;
+}
+
+.reserva-info ul {
+    list-style: none;
+    padding: 0;
+    line-height: 1.7;
+}
+
+.reserva-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.reserva-field {
+    flex: 1;
+    min-width: 140px;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.reserva-field label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+
+.reserva-field input,
+.reserva-field select,
+.reserva-field textarea {
+    font-family: inherit;
+    padding: 0.6rem;
+    border: 1px solid #c9c3b8;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.reserva-field input:focus,
+.reserva-field select:focus,
+.reserva-field textarea:focus {
+    outline: 2px solid var(--gold);
+    border-color: var(--gold);
+}
+
+.reserva-btn {
+    width: 100%;
+    background: var(--bg-accent);
+    color: var(--text-light);
+    border: 2px solid var(--gold);
+    border-radius: 6px;
+    padding: 0.8rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.reserva-btn:hover {
+    background: var(--bg-dark);
+}
+
+.reserva-mensaje {
+    min-height: 1.2rem;
+    font-weight: 700;
+}
+
+.reserva-mensaje.ok {
+    color: #2e7d32;
+}
+
+.reserva-mensaje.error {
+    color: var(--bg-accent);
+}
+
+@media (max-width: 800px) {
+    .reserva-container {
+        grid-template-columns: 1fr;
+    }
+}
