@@ -1156,6 +1156,193 @@ main {
     border-bottom: 2px solid var(--gold);
 }
 
+/* CONTACTO Y PROMOCIONES (parte del equipo) */
+
+/* ============================================
+   CONTACTO Y PROMOCIONES (clases cp-)
+   ============================================ */
+
+.cp-section {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 0;
+}
+
+/* Contacto: 2 columnas */
+.cp-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+}
+
+@media (min-width: 850px) {
+    .cp-grid-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.cp-box {
+    background-color: #ffffff;
+    border: 1px solid #e7e5e4;
+    border-top: 3px solid var(--bg-accent);
+    border-radius: 6px;
+    padding: 1.5rem;
+    box-shadow: 0 3px 12px rgba(28, 25, 23, 0.05);
+}
+
+.cp-box h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.6rem;
+    color: var(--bg-dark);
+    margin-bottom: 0.4rem;
+}
+
+.cp-box > p {
+    color: #57534e;
+    font-size: 0.92rem;
+    margin-bottom: 1.25rem;
+}
+
+.cp-item {
+    margin-bottom: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid #f0eee9;
+}
+
+.cp-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.cp-item strong {
+    display: block;
+    color: var(--bg-accent);
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.cp-item p {
+    font-size: 0.92rem;
+    color: var(--text-main);
+    line-height: 1.45;
+}
+
+/* Errores del formulario */
+.reserva-field input.cp-invalid,
+.reserva-field textarea.cp-invalid {
+    border-color: var(--bg-accent);
+    outline: 2px solid rgba(127, 29, 29, 0.25);
+}
+
+.reserva-field textarea {
+    resize: vertical;
+}
+
+/* Botón tipo enlace (no ocupa todo el ancho) */
+.cp-btn-auto {
+    display: inline-block;
+    width: auto;
+    text-align: center;
+    text-decoration: none;
+    padding: 0.85rem 1.75rem;
+}
+
+/* Texto del bloque oscuro */
+.doneness-header p {
+    color: #d6d3d1;
+    font-size: 0.95rem;
+}
+
+/* Filtros de promociones */
+.menu-nav-categories a.cp-active {
+    background-color: var(--gold);
+    color: var(--bg-dark);
+    border-color: var(--gold);
+}
+
+/* Tarjetas de promociones */
+.cp-promo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+    .cp-promo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .cp-promo-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.cp-promo-card {
+    background-color: #ffffff;
+    border: 1px solid #e7e5e4;
+    border-top: 3px solid var(--bg-accent);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 14px rgba(28, 25, 23, 0.06);
+    transition: transform 0.2s ease;
+}
+
+.cp-promo-card:hover {
+    transform: translateY(-4px);
+}
+
+.cp-promo-card.cp-hidden {
+    display: none;
+}
+
+.cp-promo-card img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-bottom: 2px solid var(--gold);
+}
+
+.cp-promo-body {
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.cp-promo-body h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.3rem;
+    color: var(--bg-accent);
+    margin: 0.5rem 0;
+}
+
+.cp-promo-body p {
+    font-size: 0.92rem;
+    color: #44403c;
+    line-height: 1.45;
+}
+
+.cp-promo-body strong {
+    color: var(--bg-accent);
+}
+
+.cp-promo-end {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+
+/* =========================================
+   PÁGINAS DE GALERÍA Y NOSOTROS (EL TORITO)
+========================================= */
+
 /* ---------- GALERÍA ---------- */
 
 /* Botones de filtro: mismo estilo que los enlaces de la barra de categorías */
