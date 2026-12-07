@@ -952,20 +952,6 @@ main {
     background-color: var(--bg-main);
 }
 
-.blog-hero,
-.reserva-hero {
-    text-align: center;
-    padding: 2.5rem 1rem;
-}
-
-.blog-hero h2,
-.reserva-hero h2 {
-    font-family: 'Playfair Display', Georgia, serif;
-    color: var(--text-light);
-    font-size: 2.6rem;
-    margin: 0.5rem 0;
-}
-
 .blog-eyebrow {
     display: block;
     color: var(--gold);
@@ -1729,4 +1715,84 @@ main {
 .faq-inline-link:hover {
     color: var(--gold);
     text-decoration: underline;
+}
+
+.reserva-divider,
+.blog-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    margin: 1rem auto;
+    color: var(--gold);
+}
+
+.reserva-divider span {
+    display: block;
+    width: 100px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.reserva-divider b,
+.blog-divider b {
+    font-size: 0.8rem;
+}
+
+.reserva-nota,
+.blog-nota {
+    color: #f7d774;
+    font-size: 0.875rem;
+    margin: 0.5rem 0 0;
+}
+
+.reserva-franja {
+    background: var(--bg-dark);
+    height: 44px;
+    border-bottom: 2px solid var(--gold);
+}
+
+.req {
+    color: var(--bg-accent);
+    font-weight: 700;
+}
+
+.reserva-obligatorio {
+    font-size: 0.85rem;
+    margin: 0 0 0.5rem;
+}
+
+.reserva-error {
+    color: var(--bg-accent);
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.reserva-field.invalid input,
+.reserva-field.invalid select,
+.reserva-field.invalid textarea {
+    border-color: var(--bg-accent);
+    outline: 1px solid var(--bg-accent);
+}
+
+.blog-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    margin: 0.8rem auto;
+    color: var(--gold);
+}
+
+.blog-divider span {
+    display: block;
+    width: 100px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.blog-nota {
+    color: #f7d774;
+    font-size: 0.95rem;
+    margin: 0.4rem 0 0;
 }

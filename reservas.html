@@ -41,10 +41,14 @@
 
     <main class="reserva-page">
         <section class="menu-hero reserva-hero">
-            <span class="blog-eyebrow">✦ Parrillada y Restaurant ✦</span>
+            <span class="blog-eyebrow">✦ Parrillada y Restaurante ✦</span>
             <h2>Reserva tu Mesa</h2>
-            <p class="hero-tagline">Te esperamos con las mejores carnes de Honduras</p>
+            <p class="hero-tagline">Las mejores carnes de Honduras</p>
+            <div class="reserva-divider"><span></span><b>❖</b><span></span></div>
+            <p class="reserva-nota">Atención todos los días • Mesas sujetas a disponibilidad</p>
         </section>
+
+        <div class="reserva-franja"></div>
 
         <section class="reserva-container">
             <form id="reserva-form" class="reserva-form" novalidate>
@@ -52,47 +56,49 @@
 
                 <div class="reserva-row">
                     <div class="reserva-field">
-                        <label for="nombre">Nombre completo</label>
+                        <label for="nombre">Nombre completo <span class="req">*</span></label>
                         <input type="text" id="nombre" name="nombre" required />
                     </div>
                     <div class="reserva-field">
-                        <label for="telefono">Teléfono</label>
+                        <label for="telefono">Teléfono <span class="req">*</span></label>
                         <input type="tel" id="telefono" name="telefono" placeholder="9999-9999" required />
                     </div>
                 </div>
 
                 <div class="reserva-field">
-                    <label for="correo">Correo electrónico</label>
+                    <label for="correo">Correo electrónico <span class="req">*</span></label>
                     <input type="email" id="correo" name="correo" required />
                 </div>
 
                 <div class="reserva-row">
                     <div class="reserva-field">
-                        <label for="fecha">Fecha</label>
+                        <label for="fecha">Fecha <span class="req">*</span></label>
                         <input type="date" id="fecha" name="fecha" required />
                     </div>
                     <div class="reserva-field">
-                        <label for="hora">Hora</label>
+                        <label for="hora">Hora <span class="req">*</span></label>
                         <input type="time" id="hora" name="hora" min="11:00" max="21:00" required />
                     </div>
                     <div class="reserva-field">
-                        <label for="personas">Personas</label>
+                        <label for="personas">Personas <span class="req">*</span></label>
                         <input type="number" id="personas" name="personas" min="1" max="20" value="2" required />
                     </div>
                 </div>
 
                 <div class="reserva-row">
                     <div class="reserva-field">
-                        <label for="zona">Zona</label>
-                        <select id="zona" name="zona">
+                        <label for="zona">Zona <span class="req">*</span></label>
+                        <select id="zona" name="zona" required>
+                            <option value="" selected disabled>Selecciona una zona</option>
                             <option value="salon">Salón principal</option>
                             <option value="terraza">Terraza</option>
                             <option value="privado">Área privada</option>
                         </select>
                     </div>
                     <div class="reserva-field">
-                        <label for="ocasion">Ocasión</label>
-                        <select id="ocasion" name="ocasion">
+                        <label for="ocasion">Ocasión <span class="req">*</span></label>
+                        <select id="ocasion" name="ocasion" required>
+                            <option value="" selected disabled>Selecciona una ocasión</option>
                             <option value="ninguna">Ninguna en especial</option>
                             <option value="cumple">Cumpleaños</option>
                             <option value="aniversario">Aniversario</option>
@@ -102,10 +108,11 @@
                 </div>
 
                 <div class="reserva-field">
-                    <label for="comentarios">Comentarios (opcional)</label>
-                    <textarea id="comentarios" name="comentarios" rows="3"></textarea>
+                    <label for="comentarios">Comentarios <span class="req">*</span></label>
+                    <textarea id="comentarios" name="comentarios" rows="3" required></textarea>
                 </div>
 
+                <p class="reserva-obligatorio"><span class="req">*</span> Todos los campos son obligatorios.</p>
                 <p id="reserva-mensaje" class="reserva-mensaje" role="alert"></p>
                 <button type="submit" class="reserva-btn">Confirmar reserva</button>
             </form>
@@ -133,33 +140,6 @@
         </nav>
     </footer>
 
-    <script>
-        const form = document.getElementById("reserva-form");
-        const mensaje = document.getElementById("reserva-mensaje");
-        const fecha = document.getElementById("fecha");
-
-        // No permitir fechas pasadas
-        fecha.min = new Date().toISOString().split("T")[0];
-
-        form.addEventListener("submit", function (e) {
-            e.preventDefault();
-            mensaje.className = "reserva-mensaje";
-
-            const telefono = form.telefono.value.trim();
-            if (!form.checkValidity() || !/^[0-9\-\s+]{8,15}$/.test(telefono)) {
-                mensaje.textContent = "Por favor completa todos los campos correctamente.";
-                mensaje.classList.add("error");
-                return;
-            }
-
-            mensaje.textContent = "¡Gracias, " + form.nombre.value.trim() +
-                "! Tu reserva para " + form.personas.value + " persona(s) el " +
-                form.fecha.value + " a las " + form.hora.value + " fue registrada.";
-            mensaje.classList.add("ok");
-            form.reset();
-            form.personas.value = 2;
-        });
-    </script>
 </body>
 
 </html>
