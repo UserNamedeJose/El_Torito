@@ -607,6 +607,92 @@ main {
 .mt-05 { margin-top: 0.4rem; }
 .mt-1 { margin-top: 1rem; }
 
+/* =========================================
+   AJUSTES RESPONSIVOS MÓVIL (<= 768px)
+   No afecta la versión de escritorio
+   ========================================= */
+@media (max-width: 768px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .menu-page,
+  .menu-container,
+  .menu-section,
+  .menu-paper-box,
+  .intercalado-row,
+  .intercalado-texto,
+  .classic-list {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* Mantiene nombre a la izquierda y precio a la derecha en una sola línea */
+  .classic-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .classic-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .classic-dots {
+    flex: 0 1 16px;
+    min-width: 6px;
+    overflow: hidden;
+  }
+
+  .classic-price {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* Centra las fotos con margen igual a izquierda y derecha en móvil */
+  .menu-section .intercalado-row,
+  .menu-section .intercalado-row > div,
+  .menu-section figure,
+  .menu-section [class*="foto"],
+  .menu-section [class*="imagen"],
+  .menu-section [class*="img"],
+  .menu-section [class*="media"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .menu-section img,
+  .menu-section video,
+  .menu-container img,
+  .menu-container video {
+    display: block;
+    width: calc(100% - 24px) !important;
+    max-width: 360px !important;
+    height: auto !important;
+    margin: 12px auto !important;
+    box-sizing: border-box;
+  }
+}
+
 /* 
    PÁGINA DE CONTACTO (EL TORITO)
  */
