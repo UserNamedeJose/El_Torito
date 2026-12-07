@@ -10,64 +10,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/script.js" defer></script>
-    <style>
-        /* Estilos de Nosotros. Usan los colores del sitio y, si no existen, estos de respaldo */
-        html { scroll-behavior: smooth; }
-        .nos-divisor { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--gold, #c2882b); margin: 14px 0; }
-        .nos-divisor::before, .nos-divisor::after { content: ""; width: 70px; height: 1px; background: var(--gold, #c2882b); }
-
-        .nos-seccion { padding: 72px 16px; scroll-margin-top: 20px; }
-        .nos-caja { max-width: 1100px; margin: 0 auto; }
-        .nos-titulo { text-align: center; margin-bottom: 40px; }
-        .nos-titulo small { display: block; text-transform: uppercase; letter-spacing: .3em; font-size: .75rem; color: var(--gold, #c2882b); margin-bottom: 8px; }
-        .nos-titulo h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 2.2rem; color: var(--bg-accent, #7f1d1d); }
-        .nos-titulo .nos-divisor { margin: 12px 0 0; }
-
-        /* Historia */
-        .nos-historia { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
-        .nos-historia p { line-height: 1.85; font-size: 1.05rem; margin-bottom: 16px; }
-        .nos-historia p:first-child::first-letter { font-family: 'Playfair Display', Georgia, serif; font-size: 3.6rem; float: left; line-height: .85; padding: 6px 10px 0 0; color: var(--bg-accent, #7f1d1d); font-weight: 700; }
-        .nos-marco { position: relative; max-width: 360px; margin: 0 auto; }
-        .nos-marco::before { content: ""; position: absolute; inset: 16px -16px -16px 16px; border: 2px solid var(--gold, #c2882b); border-radius: 4px; }
-        .nos-marco img { position: relative; display: block; width: 100%; height: auto; border-radius: 4px; }
-
-        /* Misión y visión */
-        .nos-banda { background: var(--bg-dark, #1c1917); color: var(--text-light, #f0eee9); border-top: 3px solid var(--gold, #c2882b); border-bottom: 3px solid var(--gold, #c2882b); }
-        .nos-doble { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
-        .nos-bloque { padding: 10px 48px; text-align: center; scroll-margin-top: 20px; }
-        .nos-bloque + .nos-bloque { border-left: 1px solid var(--gold, #c2882b); }
-        .nos-bloque .nos-icono { color: var(--gold, #c2882b); font-size: 1.6rem; }
-        .nos-bloque small { display: block; text-transform: uppercase; letter-spacing: .3em; font-size: .75rem; color: var(--gold, #c2882b); margin: 8px 0 6px; }
-        .nos-bloque h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 2.2rem; margin-bottom: 16px; }
-        .nos-bloque p { line-height: 1.85; font-size: 1.05rem; opacity: .95; }
-
-        /* Valores */
-        .nos-valores { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; }
-        .nos-valor { padding: 8px 24px; text-align: center; }
-        .nos-valor + .nos-valor { border-left: 1px solid var(--gold, #c2882b); }
-        .nos-valor span { font-family: 'Playfair Display', Georgia, serif; font-size: 2.4rem; color: var(--gold, #c2882b); display: block; }
-        .nos-valor h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; color: var(--bg-accent, #7f1d1d); margin: 6px 0 8px; }
-        .nos-valor p { line-height: 1.65; font-size: .95rem; }
-
-        /* Equipo */
-        .nos-fondo { background: rgba(194, 136, 43, .10); }
-        .nos-equipo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 28px; }
-        .nos-persona { background: #fff; border-top: 4px solid var(--bg-accent, #7f1d1d); outline: 1px solid rgba(194, 136, 43, .55); outline-offset: -1px; border-radius: 4px; padding: 34px 20px 30px; text-align: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .08); transition: transform .3s, box-shadow .3s; }
-        .nos-persona:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0, 0, 0, .16); }
-        .nos-mono { width: 84px; height: 84px; margin: 0 auto 18px; border-radius: 50%; background: var(--bg-dark, #1c1917); color: var(--gold, #c2882b); border: 3px solid var(--gold, #c2882b); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; }
-        .nos-persona h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem; color: var(--bg-accent, #7f1d1d); margin-bottom: 8px; }
-        .nos-persona .nos-cargo { text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; color: var(--gold, #c2882b); font-weight: 700; }
-
-        @media (max-width: 860px) {
-            .nos-historia { grid-template-columns: 1fr; gap: 44px; }
-            .nos-doble { grid-template-columns: 1fr; gap: 40px; }
-            .nos-bloque { padding: 10px 8px; }
-            .nos-bloque + .nos-bloque { border-left: none; border-top: 1px solid var(--gold, #c2882b); padding-top: 40px; }
-            .nos-valor + .nos-valor { border-left: none; }
-            .nos-valores { gap: 26px; }
-            .nos-seccion { padding: 52px 16px; }
-        }
-    </style>
 </head>
 
 <body>
@@ -114,49 +56,49 @@
             <a href="#equipo">Nuestro equipo</a>
         </nav>
 
-        <section class="nos-seccion" id="historia">
-            <div class="nos-caja">
-                <div class="nos-titulo">
-                    <small>Quiénes somos</small>
-                    <h3>Nuestra historia</h3>
-                    <div class="nos-divisor">✦</div>
+        <div class="menu-container">
+            <section id="historia" class="menu-section">
+                <div class="section-heading">
+                    <span class="section-sub">Quiénes somos</span>
+                    <h3 class="category-title">Nuestra historia</h3>
                 </div>
-                <div class="nos-historia">
-                    <div>
+
+                <div class="intercalado-row">
+                    <div class="intercalado-texto nos-texto">
                         <p>Restaurante El Torito nace de una tradición familiar, llena de esfuerzo, dedicación y amor por la buena comida. Sus raíces vienen de Doña Celina y Don Octavio, quienes forman parte importante de esta historia y de los valores que hoy identifican al restaurante.</p>
                         <p>A lo largo del tiempo, El Torito ha ido creciendo con el propósito de ofrecer a sus clientes un lugar donde puedan disfrutar de deliciosos platillos, compartir buenos momentos y sentirse siempre bienvenidos.</p>
                     </div>
-                    <div class="nos-marco">
+                    <div class="intercalado-foto">
                         <img src="img/restaurante1.png" alt="Fachada de El Torito">
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
 
-        <section class="nos-seccion nos-banda">
-            <div class="nos-caja nos-doble">
+        <section class="nos-banda">
+            <div class="nos-doble">
                 <div class="nos-bloque" id="mision">
                     <div class="nos-icono">✦</div>
-                    <small>Nuestra</small>
+                    <span class="section-sub">Nuestra</span>
                     <h3>Misión</h3>
                     <p>Ofrecer a nuestros clientes comida deliciosa, preparada con dedicación y servida con amabilidad, brindándoles un ambiente agradable donde puedan disfrutar y compartir buenos momentos.</p>
                 </div>
                 <div class="nos-bloque" id="vision">
                     <div class="nos-icono">✦</div>
-                    <small>Nuestra</small>
+                    <span class="section-sub">Nuestra</span>
                     <h3>Visión</h3>
                     <p>Ser un restaurante reconocido por el sabor de nuestra comida, la calidad de nuestro servicio y el ambiente familiar que ofrecemos, creciendo cada día y ganándonos la confianza de nuestros clientes.</p>
                 </div>
             </div>
         </section>
 
-        <section class="nos-seccion" id="valores">
-            <div class="nos-caja">
-                <div class="nos-titulo">
-                    <small>Lo que nos guía</small>
-                    <h3>Nuestros valores</h3>
-                    <div class="nos-divisor">✦</div>
+        <div class="menu-container">
+            <section id="valores" class="menu-section">
+                <div class="section-heading">
+                    <span class="section-sub">Lo que nos guía</span>
+                    <h3 class="category-title">Nuestros valores</h3>
                 </div>
+
                 <div class="nos-valores">
                     <div class="nos-valor"><span>01</span><h4>Calidad</h4><p>Seleccionamos y preparamos cada corte con el mayor cuidado.</p></div>
                     <div class="nos-valor"><span>02</span><h4>Servicio</h4><p>Atendemos con amabilidad y rapidez a cada persona que nos visita.</p></div>
@@ -164,35 +106,33 @@
                     <div class="nos-valor"><span>04</span><h4>Honestidad</h4><p>Ofrecemos precios justos y un trato transparente con nuestros clientes.</p></div>
                     <div class="nos-valor"><span>05</span><h4>Compromiso</h4><p>Trabajamos en equipo para mejorar cada día.</p></div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="nos-seccion nos-fondo" id="equipo">
-            <div class="nos-caja">
-                <div class="nos-titulo">
-                    <small>Las personas detrás de El Torito</small>
-                    <h3>Nuestro equipo</h3>
-                    <div class="nos-divisor">✦</div>
+            <section id="equipo" class="menu-section">
+                <div class="section-heading">
+                    <span class="section-sub">Las personas detrás de El Torito</span>
+                    <h3 class="category-title">Nuestro equipo</h3>
                 </div>
+
                 <div class="nos-equipo">
-                    <div class="nos-persona">
+                    <div class="menu-paper-box nos-persona">
                         <div class="nos-mono">M</div>
                         <h4>María Celina Funez</h4>
                         <div class="nos-cargo">Dueña del restaurante</div>
                     </div>
-                    <div class="nos-persona">
+                    <div class="menu-paper-box nos-persona">
                         <div class="nos-mono">F</div>
                         <h4>Flor Ester Baca</h4>
                         <div class="nos-cargo">Gerente</div>
                     </div>
-                    <div class="nos-persona">
+                    <div class="menu-paper-box nos-persona">
                         <div class="nos-mono">M</div>
                         <h4>Meyleen Celina Baca</h4>
                         <div class="nos-cargo">Gerente</div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
     </main>
 
     <footer>

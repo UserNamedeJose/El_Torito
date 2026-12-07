@@ -1155,3 +1155,313 @@ main {
     width: 100%;
     border-bottom: 2px solid var(--gold);
 }
+
+/* ---------- GALERÍA ---------- */
+
+/* Botones de filtro: mismo estilo que los enlaces de la barra de categorías */
+.menu-nav-categories button {
+    font-family: inherit;
+    background: transparent;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 0.42rem 0.95rem;
+    border-radius: 4px;
+    border: 1px solid rgba(194, 136, 43, 0.4);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.menu-nav-categories button:hover,
+.menu-nav-categories button.activo {
+    background-color: var(--gold);
+    color: var(--bg-dark);
+    border-color: var(--gold);
+}
+
+.gal-grid {
+    column-count: 3;
+    column-gap: 1.25rem;
+}
+
+.gal-grid figure {
+    position: relative;
+    margin: 0 0 1.25rem;
+    break-inside: avoid;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: zoom-in;
+    outline: 1px solid var(--gold);
+    outline-offset: -1px;
+    background-color: var(--bg-dark);
+    animation: gal-aparece 0.5s ease both;
+}
+
+.gal-grid figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.6s ease;
+}
+
+.gal-grid figure:hover img {
+    transform: scale(1.06);
+}
+
+.gal-grid figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2.8rem 1.1rem 1rem;
+    background: linear-gradient(to top, rgba(28, 25, 23, 0.92), rgba(28, 25, 23, 0));
+    color: var(--text-light);
+    transform: translateY(100%);
+    opacity: 0;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.gal-grid figure:hover figcaption,
+.gal-grid figure:focus-visible figcaption {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.gal-grid figcaption small {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.68rem;
+    color: var(--gold);
+    margin-bottom: 0.25rem;
+}
+
+.gal-grid figcaption b {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+}
+
+.gal-oculto {
+    display: none !important;
+}
+
+@keyframes gal-aparece {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (hover: none) {
+    .gal-grid figcaption {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 900px) {
+    .gal-grid { column-count: 2; }
+}
+
+@media (max-width: 560px) {
+    .gal-grid { column-count: 1; }
+}
+
+/* Visor de foto ampliada */
+#gal-visor {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(15, 12, 11, 0.95);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 4.4rem;
+}
+
+#gal-visor.abierto {
+    display: flex;
+}
+
+#gal-visor img {
+    max-width: 100%;
+    max-height: 74vh;
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+}
+
+#gal-visor .gal-pie {
+    text-align: center;
+    margin-top: 1rem;
+    color: var(--text-light);
+}
+
+#gal-visor .gal-pie b {
+    display: block;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.3rem;
+}
+
+#gal-visor .gal-pie span {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+}
+
+#gal-visor button {
+    position: absolute;
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    cursor: pointer;
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    font-size: 1.4rem;
+    line-height: 1;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+#gal-visor button:hover {
+    background-color: var(--gold);
+    color: var(--bg-dark);
+}
+
+#gal-cerrar { top: 1.1rem; right: 1.4rem; }
+#gal-ant { left: 0.9rem; top: 50%; transform: translateY(-50%); }
+#gal-sig { right: 0.9rem; top: 50%; transform: translateY(-50%); }
+
+@media (max-width: 560px) {
+    #gal-visor { padding: 1.5rem 0.75rem; }
+    #gal-ant { top: auto; bottom: 1.1rem; left: 1.4rem; transform: none; }
+    #gal-sig { top: auto; bottom: 1.1rem; right: 1.4rem; transform: none; }
+}
+
+/* ---------- NOSOTROS ---------- */
+
+.nos-texto p {
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin-bottom: 0.9rem;
+}
+
+/* Franja oscura de misión y visión */
+.nos-banda {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    border-top: 3px solid var(--gold);
+    border-bottom: 3px solid var(--gold);
+    padding: 3rem 1.25rem;
+    margin: 1rem 0 2rem;
+}
+
+.nos-doble {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.nos-bloque {
+    padding: 0.5rem 3rem;
+    text-align: center;
+}
+
+.nos-bloque + .nos-bloque {
+    border-left: 1px solid var(--gold);
+}
+
+.nos-icono {
+    color: var(--gold);
+    font-size: 1.5rem;
+}
+
+.nos-bloque h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.1rem;
+    color: #ffffff;
+    margin: 0.2rem 0 0.9rem;
+}
+
+.nos-bloque p {
+    line-height: 1.8;
+    font-size: 1.05rem;
+    color: #d6d3d1;
+}
+
+/* Valores numerados */
+.nos-valores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.nos-valor {
+    padding: 0.5rem 1.5rem;
+    text-align: center;
+}
+
+.nos-valor + .nos-valor {
+    border-left: 1px solid var(--gold);
+}
+
+.nos-valor span {
+    display: block;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.3rem;
+    color: var(--gold);
+}
+
+.nos-valor h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.3rem;
+    color: var(--bg-accent);
+    margin: 0.35rem 0 0.5rem;
+}
+
+.nos-valor p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Equipo */
+.nos-equipo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: 1.5rem;
+}
+
+.nos-persona {
+    text-align: center;
+    padding: 1.8rem 1.25rem;
+}
+
+.nos-mono {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background-color: var(--bg-dark);
+    color: var(--gold);
+    border: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2rem;
+}
+
+.nos-cargo {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+@media (max-width: 860px) {
+    .nos-doble { grid-template-columns: 1fr; gap: 2.2rem; }
+    .nos-bloque { padding: 0.5rem 0.5rem; }
+    .nos-bloque + .nos-bloque { border-left: none; border-top: 1px solid var(--gold); padding-top: 2.2rem; }
+    .nos-valor + .nos-valor { border-left: none; }
+    .nos-valores { gap: 1.6rem; }
+}
